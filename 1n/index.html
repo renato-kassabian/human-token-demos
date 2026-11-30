@@ -863,7 +863,7 @@ const OPTIONS = {
 
 /* Logo padrão desta versão (sem chaveamento Unico default / White Label): 'nof' */
 const DEFAULT_LOGO = 'nof';
-const app = { j: '1', sel: '1', lite: false, lang: 'en', opts: { dim: 'on', shake: 'on', frame: 'two', speed: '1', logo: DEFAULT_LOGO, lgv: 'o3', fx: 'on', th: 'light', qth: 'light', hth: 'light', hfx: 'on' }, idx: 0, timer: null, playing: false, steps: [], states: [], labeled: [] };
+const app = { j: '1', sel: '1', lite: false, lang: 'en', opts: { dim: 'on', shake: 'on', frame: 'two', speed: '1', logo: DEFAULT_LOGO, lgv: 'o2', fx: 'on', th: 'light', qth: 'light', hth: 'light', hfx: 'on' }, idx: 0, timer: null, playing: false, steps: [], states: [], labeled: [] };
 const $ = id => document.getElementById(id);
 const phone = $('phone'), frame = $('frame'), panel = $('panel'), stage = $('stage');
 
@@ -1557,7 +1557,7 @@ function renderPanel() {
     ${opts ? `<div class="sec"><h3>Fluxo</h3>${opts}</div>` : ''}`;   /* sem título "Logo": as variantes (Unico default / White Label) ficam logo abaixo do Light/Dark */
   panel.querySelectorAll('.menu [data-j]').forEach(b => b.addEventListener('click', () => {
     const h = JOURNEYS[b.dataset.j].hash;
-    if (b.dataset.j === '4' || b.dataset.j === '5') { if (b.dataset.j === '4') { app.opts.hth = 'light'; app.opts.hfx = 'on'; app.opts.lgv = 'o3'; } else { app.opts.qth = 'light'; app.opts.fx = 'on'; app.opts.logo = DEFAULT_LOGO; app.opts.lgv = 'o3'; } if (location.hash === '#' + h) { refresh(false); return; } }   /* clicar no Human Token sempre volta para Dark + UX with particles */
+    if (b.dataset.j === '4' || b.dataset.j === '5') { if (b.dataset.j === '4') { app.opts.hth = 'light'; app.opts.hfx = 'on'; app.opts.lgv = 'o2'; } else { app.opts.qth = 'light'; app.opts.fx = 'on'; app.opts.logo = DEFAULT_LOGO; app.opts.lgv = 'o2'; } if (location.hash === '#' + h) { refresh(false); return; } }   /* clicar no Human Token sempre volta para Dark + UX with particles */
     location.hash = h;
   }));
   const pl = panel.querySelector('#play');   /* play ao lado do título selecionado, no canto direito */
@@ -1567,9 +1567,9 @@ function renderPanel() {
     if (k === 'terms') {   /* com termos = Liveness (botão + aviso); sem termos = o card que já abre direto (antigo Lite). O tema acompanha a troca */
       const lite = v === 'off', th = lite ? app.opts.hth : app.opts.qth;
       app.sel = lite ? '5' : '4'; app.j = lite ? '2' : '3'; app.lite = lite; app.opts.th = lite ? 'light' : 'dark';
-      if (lite) { app.opts.qth = th; app.opts.lgv = 'o3'; } else { app.opts.hth = th; }   /* o logo (Unico default / White Label) acompanha a troca */
+      if (lite) { app.opts.qth = th; app.opts.lgv = 'o2'; } else { app.opts.hth = th; }   /* o logo (Unico default / White Label) acompanha a troca */
       location.hash = JOURNEYS[app.sel].hash;
-    } else if (k === 'fb') { app.sel = app.j = v === 'on' ? '2' : '1'; if (v === 'on') app.opts.lgv = 'o3'; location.hash = JOURNEYS[app.sel].hash; } else if (k === 'lang') { app.lang = v; } else if (k === 'th') { app.opts.th = app.opts.th === 'dark' ? 'light' : 'dark'; } else { app.opts[k] = v; }
+    } else if (k === 'fb') { app.sel = app.j = v === 'on' ? '2' : '1'; if (v === 'on') app.opts.lgv = 'o2'; location.hash = JOURNEYS[app.sel].hash; } else if (k === 'lang') { app.lang = v; } else if (k === 'th') { app.opts.th = app.opts.th === 'dark' ? 'light' : 'dark'; } else { app.opts[k] = v; }
     refresh(false);
   }));
 }
@@ -1594,8 +1594,8 @@ function fromHash() {
   const h = location.hash.replace('#', '');
   const j = Object.keys(JOURNEYS).find(k => JOURNEYS[k].hash === h && (!JOURNEYS[k].hidden || k === '2' || k === '5')) || '1';   /* o fallback (2) não tem item no menu: é um toggle dentro do Quiet Liveness */
   if (j !== app.sel || !app.steps.length) {
-    if (j !== app.sel && !((j === '1' || j === '2') && (app.sel === '1' || app.sel === '2')) && !((j === '4' || j === '5') && (app.sel === '4' || app.sel === '5'))) { app.opts.logo = DEFAULT_LOGO; if (j === '4') { app.opts.hth = 'light'; app.opts.hfx = 'on'; } if (j === '5') { app.opts.qth = 'light'; app.opts.fx = 'on'; app.opts.logo = DEFAULT_LOGO; app.opts.lgv = 'o3'; } }   /* A Liveness sempre abre no Light e com partículas; o Lite sempre abre no Light e sem partículas */
-    if (j === '2' && app.sel !== '2') app.opts.lgv = 'o3';   /* o padrão dos logos é sempre a versão 3 */
+    if (j !== app.sel && !((j === '1' || j === '2') && (app.sel === '1' || app.sel === '2')) && !((j === '4' || j === '5') && (app.sel === '4' || app.sel === '5'))) { app.opts.logo = DEFAULT_LOGO; if (j === '4') { app.opts.hth = 'light'; app.opts.hfx = 'on'; } if (j === '5') { app.opts.qth = 'light'; app.opts.fx = 'on'; app.opts.logo = DEFAULT_LOGO; app.opts.lgv = 'o2'; } }   /* A Liveness sempre abre no Light e com partículas; o Lite sempre abre no Light e sem partículas */
+    if (j === '2' && app.sel !== '2') app.opts.lgv = 'o2';   /* o padrão dos logos é sempre a versão 2 (Logo 2) */
     app.sel = j; app.j = j === '4' ? '3' : j === '5' ? '2' : j; app.lite = j === '5';   /* a Experiência 4 é a Experiência 3 na versão dark */
     app.opts.th = j === '4' ? 'dark' : 'light';
     refresh();
