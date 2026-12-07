@@ -707,6 +707,106 @@ button { font: inherit; color: inherit; }
 @media (prefers-reduced-motion: reduce) { .sbfg * { animation: none !important; } }
 .phone[data-btn="1"] :is(.ra, .sa, .row) { translate: 0 112px; }
 .phone[data-btn="1"] .ban :is(.k, .h) { translate: 0 30px; }   /* Button: sem o botão no banner, o texto fica centralizado na altura do banner */
+/* Direct Access (sessão 7): o banner abre outra janela do navegador (troca de aba) e a experiência "With terms" ocupa a tela inteira.
+   Animação de abertura/volta da aba reproduzida do protótipo Direct Access. */
+.phone[data-full="1"] { --fzbg: #f0f0f0; --fzfg: #3a3a3c; --fzbar: rgba(120, 120, 128, .16); }
+.phone[data-full="1"][data-tone="dark"] { --fzbg: #1c1c1e; --fzfg: #e5e5ea; --fzbar: rgba(255, 255, 255, .12); }
+.fz-stage { position: absolute; inset: 0; z-index: 0; background: #d9d9de; display: none; }
+.fz-card { position: absolute; inset: 0; z-index: 15; background: var(--fzbg); display: none; overflow: hidden; color: var(--fzfg); }
+.fz-top { position: absolute; left: 0; right: 0; top: 50px; height: 46px; display: flex; align-items: center; justify-content: center; }
+.fz-url { position: relative; width: 351px; height: 38px; border-radius: 12px; background: var(--fzbar); display: flex; align-items: center; justify-content: center; gap: 6px; font: 500 15px/1 "Inter", system-ui, -apple-system, sans-serif; overflow: hidden; }
+.fz-prog { position: absolute; left: 0; bottom: 0; height: 2.5px; width: 0; background: #0a84ff; opacity: 0; }
+.fz-load { position: absolute; inset: 0; display: none; align-items: center; justify-content: center; }
+.fz-spin { width: 26px; height: 26px; border-radius: 50%; border: 2.5px solid rgba(128, 128, 128, .25); border-top-color: rgba(128, 128, 128, .85); animation: fzSpin .8s linear infinite; }
+@keyframes fzSpin { to { transform: rotate(360deg); } }
+.fz-top, .fz-bot { opacity: 0; transition: opacity .4s ease; }
+.phone[data-full="1"]:is([data-fz="load"], [data-fz="page"]) :is(.fz-top, .fz-bot) { opacity: 1; }
+.fz-lbl { position: absolute; left: 0; right: 0; top: 0; height: 36px; background: var(--fzbar); display: flex; align-items: center; justify-content: center; font: 500 13px/1 "Inter", system-ui, sans-serif; opacity: 0; }
+.fz-osh { position: absolute; left: 0; right: 0; top: 54px; bottom: 34px; z-index: 0; background: #fff; box-shadow: 0 12px 40px rgba(0, 0, 0, .25); display: none; }
+.fz-bot { position: absolute; left: 0; right: 0; bottom: 0; height: 50px; display: flex; align-items: flex-start; justify-content: space-around; padding: 10px 14px 0; box-sizing: border-box; background: var(--fzbg); }
+.fz-chip { position: absolute; left: 50%; bottom: 58px; z-index: 16; transform: translateX(-50%); background: rgba(28, 28, 30, .88); color: #fff; font: 500 13px/1 "Inter", system-ui, sans-serif; padding: 9px 15px; border-radius: 100px; white-space: nowrap; opacity: 0; pointer-events: none; }
+.fz-chip .b { display: none; }
+.phone[data-full="1"]:is([data-fz="tabopen"], [data-fz="load"], [data-fz="page"], [data-fz="tabback"]) .fz-card { display: block; }
+.phone[data-full="1"]:is([data-fz="tabopen"], [data-fz="tabback"]) .fz-stage { display: block; }
+.phone[data-full="1"]:is([data-fz="tabopen"], [data-fz="tabback"]) .fz-card { inset: 54px 0 34px 0; box-shadow: 0 12px 40px rgba(0, 0, 0, .25); }
+.phone[data-full="1"]:is([data-fz="tabopen"], [data-fz="tabback"]) .fz-osh { display: block; }
+.phone[data-full="1"]:is([data-fz="tabopen"], [data-fz="tabback"]) .home { transform-origin: 50% 416px; }
+.phone[data-full="1"][data-fz="tabopen"] .fz-osh { animation: fzOshOut 1.5s cubic-bezier(.65, 0, .25, 1) both; }
+.phone[data-full="1"][data-fz="tabback"] .fz-osh { animation: fzOshOut 1.5s cubic-bezier(.65, 0, .25, 1) reverse both; }
+.phone[data-full="1"][data-fz="tabopen"] .fz-lbl { animation: fzLbl 1.5s ease both; }
+.phone[data-full="1"][data-fz="tabback"] .fz-lbl { animation: fzLbl 1.5s ease reverse both; }
+.phone[data-full="1"][data-fz="tabopen"] .home { animation: fzOldOut 1.5s cubic-bezier(.65, 0, .25, 1) both; }
+.phone[data-full="1"][data-fz="tabopen"] .fz-card { animation: fzNewIn 1.5s cubic-bezier(.65, 0, .25, 1) both; }
+.phone[data-full="1"][data-fz="tabback"] .home { animation: fzOldOut 1.5s cubic-bezier(.65, 0, .25, 1) reverse both; }
+.phone[data-full="1"][data-fz="tabback"] .fz-card { animation: fzNewIn 1.5s cubic-bezier(.65, 0, .25, 1) reverse both; }
+.phone[data-full="1"]:is([data-fz="tabopen"], [data-fz="tabback"]) .fz-chip { animation: fzChip 1.5s ease both; }
+.phone[data-full="1"][data-fz="tabback"] .fz-chip .o { display: none; }
+.phone[data-full="1"][data-fz="tabback"] .fz-chip .b { display: inline; }
+.phone[data-full="1"][data-fz="load"] .fz-load, .phone[data-full="1"][data-fz="tabopen"] .fz-load { display: flex; }
+.phone[data-full="1"][data-fz="load"] .fz-prog { opacity: 1; animation: fzProg 1.7s ease-out both; }
+.phone[data-full="1"][data-fz="tabopen"] .fz-prog { opacity: 0; }
+@keyframes fzProg { from { width: 0; } to { width: 88%; } }
+@keyframes fzOldOut { 0% { transform: none; clip-path: inset(54px 0 34px 0 round 0); } 30% { transform: scale(.78); clip-path: inset(54px 0 34px 0 round 22px); } 60%, 100% { transform: translateX(-92%) scale(.78); clip-path: inset(54px 0 34px 0 round 22px); opacity: .7; } }
+@keyframes fzOshOut { 0% { transform: none; border-radius: 0; } 30% { transform: scale(.78); border-radius: 22px; } 60%, 100% { transform: translateX(-92%) scale(.78); border-radius: 22px; opacity: .7; } }
+@keyframes fzLbl { 0%, 60% { opacity: 1; } 100% { opacity: 0; } }
+@keyframes fzNewIn { 0%, 25% { transform: translateX(105%) scale(.78); border-radius: 22px; } 60% { transform: translateX(0) scale(.78); border-radius: 22px; } 100% { transform: none; border-radius: 0; } }
+@keyframes fzChip { 0%, 15% { opacity: 0; transform: translate(-50%, 8px); } 30%, 75% { opacity: 1; transform: translate(-50%, 0); } 100% { opacity: 0; } }
+.phone[data-full="1"][data-tone="dark"]:is([data-fz="load"], [data-fz="page"]) .status { color: #fff; }
+.phone[data-full="1"][data-tone="dark"]:is([data-fz="load"], [data-fz="page"]) .status .r { filter: invert(1) brightness(1.1); }
+.phone[data-full="1"]:is([data-island="pill"], [data-mode="ok"]) .bglow { display: none; }
+/* a experiência em tela cheia: o card some (sem fundo/sombra) e os elementos ficam soltos na página; a câmera ocupa toda a área do navegador */
+.phone[data-full="1"][data-j="3"][data-island="exp"] .island { transition: height .75s cubic-bezier(.3, 1, .4, 1), scale .75s cubic-bezier(.3, 1, .4, 1), top .75s cubic-bezier(.3, 1, .4, 1), border-radius .5s ease, background-color .5s ease, opacity .25s ease !important; }
+/* 1ª tela: o ícone fica no meio da página; o botão e o texto ficam colados embaixo (acima da barra do navegador) */
+.phone[data-full="1"][data-j="3"][data-island="pill"] .island { top: 96px !important; scale: 1 !important; transform-origin: 50% 0 !important; height: 666px !important; border-radius: 0 !important; background: transparent !important; box-shadow: none !important; }
+.phone[data-full="1"][data-j="3"][data-island="pill"] .hsv { top: 0 !important; translate: 0 186px; }
+.phone[data-full="1"][data-j="3"][data-island="pill"] .hbtn { left: 2px !important; width: 327px !important; top: 536px !important; }
+.phone[data-full="1"][data-j="3"][data-island="pill"] .hnote { left: 6px !important; width: 319px !important; top: 602px !important; }
+.phone[data-full="1"][data-j="3"][data-island="pill"]:not([data-foot="off"]) :is(.hbtn, .hnote) { translate: 0 -34px; }
+.phone[data-full="1"][data-j="3"][data-island="exp"][data-mode="ok"] .island { top: 96px !important; scale: 1.306 !important; transform-origin: 50% 0 !important; height: 510px !important; border-radius: 0 !important; background: transparent !important; box-shadow: none !important; }
+.phone[data-full="1"][data-j="3"][data-island="exp"]:not([data-mode="ok"]) .island { top: 96px !important; scale: 1.306 !important; transform-origin: 50% 0 !important; height: 510px !important; border-radius: 0 !important; box-shadow: none !important; background: var(--fzbg) !important; }
+/* Link: tela da câmera 100% branca (Light) / chapada (Dark), sem degradê embaixo e sem o fundo desfocado; oval um pouco menor (ovScale = .86 no JS) */
+.phone[data-full="1"][data-j="3"] :is(.bglow, .cbg) { display: none !important; }
+.phone[data-full="1"][data-j="3"][data-island="exp"]:not([data-mode="ok"]) .island { background: #fff !important; }
+.phone[data-full="1"][data-j="3"][data-tone="dark"][data-island="exp"]:not([data-mode="ok"]) .island { background: var(--fzbg) !important; }
+.phone[data-full="1"][data-j="3"]:is([data-cam="1"], [data-cam="2"], [data-cam="3"], [data-cam="4"]) .owrap { scale: .78; }
+.phone[data-full="1"][data-j="3"][data-theme="dark"] .fi { top: 78px; scale: .7; }
+.phone[data-full="1"][data-j="3"][data-theme="dark"] .bub { top: 124px; transform: translateX(-50%) scale(.63); }
+.phone[data-full="1"][data-j="3"]:is([data-cam="3"], [data-cam="4"]) .bub { transform: translateX(-50%) scale(.7); }
+/* logo nítido: cor sólida + transparência no svg (sem somar alfa nas sobreposições) e um leve contorno para os traços finos do "Token" não sumirem em tamanho pequeno */
+.phone[data-full="1"][data-j="3"] .lg1 { width: 72px; margin-left: -36px; top: 465px; color: #8e8e8e !important; }
+.phone[data-full="1"][data-j="3"][data-lgt="dark"] .lg1 { color: #d0d0d0 !important; }
+.phone[data-full="1"][data-j="3"] .lg1 svg { opacity: .7; shape-rendering: geometricPrecision; }
+.phone[data-full="1"][data-j="3"] .lg1 svg path { stroke: currentColor; stroke-width: 3.2px; stroke-linejoin: round; paint-order: stroke fill; }
+.phone[data-full="1"][data-j="3"][data-lgt="dark"] .lg1 svg { opacity: .55; }
+/* oval um pouco mais para cima: a foto/aro (.owrap) e as partículas/ícone de sucesso (.hsv) sobem juntos */
+.phone[data-full="1"][data-j="3"][data-island="exp"] .hsv { translate: 0 -28px; }
+.phone[data-full="1"][data-j="3"][data-island="exp"] .owrap { translate: 0 -28px; }
+.phone[data-full="1"][data-j="3"][data-cam="0"]:not([data-mode="ok"]) .owrap { translate: 0 176px; }   /* o oval nasce na posição da bola e desce junto com as partículas */
+.phone[data-full="1"][data-j="3"][data-cam="1"] .owrap { transition: transform .75s cubic-bezier(.3, 1, .4, 1), translate .75s cubic-bezier(.3, 1, .4, 1), opacity 0s; }
+.phone[data-full="1"][data-j="3"][data-island="exp"] :is(.hbtn, .hnote) { opacity: 0 !important; transition: none !important; }
+.phone[data-full="1"][data-j="3"] .hok svg { translate: 0 73px; scale: .56; }
+/* Link, 1ª tela: sem o X; o ícone central (bola, ícone e partículas) maior */
+/* Link, 1ª tela: logotipo do banco (inventado) alinhado ao centro, no topo */
+.fz-brand { position: absolute; left: 0; right: 0; top: 128px; display: flex; align-items: center; justify-content: center; gap: 7px; opacity: 0; pointer-events: none; transition: opacity .15s ease; color: #0c2a1c; font: 700 20px/1 "Inter", system-ui, -apple-system, sans-serif; letter-spacing: -.02em; }
+.fz-brand svg { width: 25px; height: 25px; }
+.fz-brand span { transform: translateY(-1px); }
+.phone[data-full="1"][data-tone="dark"] .fz-brand { color: #f2f6f4; }
+.phone[data-full="1"][data-fz="page"][data-island="pill"] .fz-brand { opacity: 1; transition: opacity .4s ease .25s; }
+.phone[data-full="1"][data-j="3"] .hx { display: none !important; }
+.phone[data-full="1"][data-j="3"] .ball { display: none !important; }
+/* a 1ª tela não desce de cima (o card do Liveness abre com deslocamento de -44 px): o elemento do meio nasce no próprio lugar, no meio da tela */
+.phone[data-full="1"][data-j="3"] .island { animation: none !important; }
+.phone[data-full="1"][data-j="3"][data-island="pill"] .island { transition: none !important; }
+/* a bola/partículas ficam no lugar e o oval se forma em volta delas (como no Liveness): o deslocamento/escala do ícone acompanha a curva de abertura do oval */
+.phone[data-full="1"][data-j="3"][data-island="exp"] .hsv { transition: translate .75s cubic-bezier(.3, 1, .4, 1), scale .75s cubic-bezier(.3, 1, .4, 1); }
+/* a bola e o ícone ficam no meio (onde o oval se forma) em vez de acompanhar o deslocamento do quadro e subir */
+.phone[data-full="1"][data-j="3"][data-island="exp"] :is(.hcore, .hface) { transition: translate .75s cubic-bezier(.3, 1, .4, 1); }
+.phone[data-full="1"][data-j="3"][data-island="exp"] :is(.hcore, .hface) { translate: 0 146px; }
+/* Logo 2: a bolinha e as partículas se fecham indo para o centro (a bola continua visível até o fim do fechamento; o JS a encolhe) */
+.phone[data-full="1"][data-j="3"][data-lgv="o9"][data-mode="cam"] :is(.hcore, .hface, .hnu) { opacity: 1; transition: translate .75s cubic-bezier(.3, 1, .4, 1); }
+.phone[data-full="1"][data-j="3"][data-island="pill"] .hsv { scale: 1.2; transform-origin: 165.5px 103px; }
+.phone[data-full="1"][data-j="3"][data-tone="light"] .ring2 { box-shadow: inset 0 0 0 3px #fff; }
+.phone[data-full="1"][data-j="3"] .oval { background: transparent !important; transition: none !important; }
 /* Logo 1: o logotipo só aparece depois que o card terminou de abrir (antes ele acompanharia o card crescendo); depois fica parado */
 .phone[data-lgv="o1"]:is([data-j="2"], [data-j="3"]):is([data-cam="1"], [data-cam="2"], [data-cam="3"], [data-cam="4"]) .lg1 { transition: opacity .3s .85s !important; }
 </style>
@@ -721,24 +821,24 @@ const T = {
   pt: {
     welcome: 'Bem-vinda de volta', hi: 'Olá, Sophia', bal: 'Saldo da conta', month: 'este mês', stmt: 'Extrato',
     pay: 'Pagamentos', bills: 'Pagar contas', xfer: 'Transferir', topup: 'Recarregar',
-    cc: 'CARTÃO DE CRÉDITO', h1: 'Verifique sua identidade e peça seu cartão', h2: '', cta: 'Verificar e solicitar', sbtn: 'Verificar com Selfie', snote: 'Ao continuar, a Unico usará sua biometria facial para verificação, de acordo com a <b>Política de Privacidade</b>.',
+    cc: 'CARTÃO DE CRÉDITO', h1: 'Verifique sua identidade e peça seu cartão', h2: '', cta: 'Verificar e solicitar', fzopen: 'Abrindo human-token.unico.io no navegador', fzback: 'Voltando ao seu app', sbtn: 'Verificar com Selfie', snote: 'Ao continuar, a Unico usará sua biometria facial para verificação, de acordo com a <b>Política de Privacidade</b>.',
     recent: 'Atividade recente', all: 'Ver tudo', r1: 'Recebido', r1s: 'Maria Souza · Hoje',
     r2: 'Supermercado Boa Vista', r2s: 'Mercado · Ontem', r3: 'Verde Música', r3s: 'Assinatura · 12 set',
     verify: 'Verificando identidade', look: 'Olhe para a câmera', ok: 'Verificado', closer: 'Chegue mais perto', great: 'Ótimo', hbtn: 'Verificar com um olhar', prep: 'Aguarde, preparando', consent: 'Ao continuar, você autoriza a Unico a capturar seus dados biométricos faciais para verificar você de acordo com nosso <a class="hlink" href="#">aviso de privacidade</a>.',
     safe: 'Privacidade', doneT: 'Cartão solicitado', doneS: 'Seu cartão verde está a caminho.<br>Avisaremos assim que ele for enviado.',
     eta: 'Entrega estimada: 24 set', track: 'Acompanhar cartão', back: 'Voltar ao início', close: 'Fechar',
-    st: { home: 'Início', card: 'Card aparece', island: 'Ilha aparece', verify: 'Verificando identidade', look: 'Olhe para a câmera', shake: 'Ilha treme', camera: 'Câmera expandida', closer: 'Chegue mais perto', great: 'Ótimo', ok: 'Verificado', requesting: 'Solicitando cartão', done: 'Cartão solicitado' }
+    st: { tabopen: 'Abre no navegador', fzload: 'Carregando a página', tabback: 'Volta ao app', home: 'Início', card: 'Card aparece', island: 'Ilha aparece', verify: 'Verificando identidade', look: 'Olhe para a câmera', shake: 'Ilha treme', camera: 'Câmera expandida', closer: 'Chegue mais perto', great: 'Ótimo', ok: 'Verificado', requesting: 'Solicitando cartão', done: 'Cartão solicitado' }
   },
   en: {
     welcome: 'Welcome back', hi: 'Hi, Sophia', bal: 'Account balance', month: 'this month', stmt: 'Statement',
     pay: 'Payments', bills: 'Pay bills', xfer: 'Transfer', topup: 'Top up',
-    cc: 'CREDIT CARD', h1: 'Verify your identity to request your card', h2: '', cta: 'Verify and request', sbtn: 'Verify with Selfie', snote: 'By continuing, Unico will use your facial biometrics for verification, in accordance with the <b>Privacy Policy</b>.',
+    cc: 'CREDIT CARD', h1: 'Verify your identity to request your card', h2: '', cta: 'Verify and request', fzopen: 'Opening human-token.unico.io in the browser', fzback: 'Back to Your App', sbtn: 'Verify with Selfie', snote: 'By continuing, Unico will use your facial biometrics for verification, in accordance with the <b>Privacy Policy</b>.',
     recent: 'Recent activity', all: 'See all', r1: 'Received', r1s: 'Maria Souza · Today',
     r2: 'Boa Vista Supermarket', r2s: 'Groceries · Yesterday', r3: 'Verde Music', r3s: 'Subscription · Sep 12',
     verify: 'Verifying identity', look: 'Look at the camera', ok: 'Verified', closer: 'Come closer', great: 'Great', hbtn: 'Verify with a look', prep: 'Please wait, preparing', consent: 'By continuing, you authorize Unico to capture your facial biometrics to verify you in accordance with our <a class="hlink" href="#">privacy notice</a>.',
     safe: 'Privacy', doneT: 'Card requested', doneS: 'Your verde card is on the way.<br>We’ll let you know as soon as it ships.',
     eta: 'Estimated delivery: Sep 24', track: 'Track my card', back: 'Back to home', close: 'Close',
-    st: { home: 'Home', card: 'Card appears', island: 'Island appears', verify: 'Verifying identity', look: 'Look at the camera', shake: 'Island shakes', camera: 'Expanded camera', closer: 'Come closer', great: 'Great', ok: 'Verified', requesting: 'Requesting card', done: 'Card requested' }
+    st: { tabopen: 'Opens in the browser', fzload: 'Loading the page', tabback: 'Back to the app', home: 'Home', card: 'Card appears', island: 'Island appears', verify: 'Verifying identity', look: 'Look at the camera', shake: 'Island shakes', camera: 'Expanded camera', closer: 'Come closer', great: 'Great', ok: 'Verified', requesting: 'Requesting card', done: 'Card requested' }
   }
 };
 
@@ -811,6 +911,16 @@ function phoneHTML(t, hum) {
       <div class="abs it" style="left:271px">${I.user}</div>
     </div>
   </div>
+  ${app.full ? `<div class="fz-stage" aria-hidden="true"></div>
+  <div class="fz-osh" aria-hidden="true"></div>
+  <div class="fz-card" aria-hidden="true">
+    <div class="fz-lbl">human-token.unico.io</div>
+    <div class="fz-top"><div class="fz-url"><svg width="11" height="13" viewBox="0 0 9 12" fill="currentColor" aria-hidden="true"><path d="M4.5 0A2.8 2.8 0 0 0 1.7 2.8V4.5H1.2C.5 4.5 0 5 0 5.7v4.6C0 11 .5 11.5 1.2 11.5h6.6c.7 0 1.2-.5 1.2-1.2V5.7c0-.7-.5-1.2-1.2-1.2h-.5V2.8A2.8 2.8 0 0 0 4.5 0zm0 1.3c.8 0 1.5.7 1.5 1.5v1.7H3V2.8c0-.8.7-1.5 1.5-1.5z"/></svg><span>human-token.unico.io</span><i class="fz-prog"></i></div></div>
+    <div class="fz-brand"><svg width="28" height="28" viewBox="0 0 28 28" aria-hidden="true"><rect width="28" height="28" rx="8" fill="#0b9a5b"/><path d="M8 19.5c0-5.6 3.9-9.6 11.5-10-.2 7.2-3.5 10.6-8.4 10.8-.9 0-1.8-.1-2.5-.3" fill="#fff"/><path d="M8.2 21c1.6-3.8 3.6-6.2 6.6-8.3" fill="none" stroke="#0b9a5b" stroke-width="1.5" stroke-linecap="round"/></svg><span>Greenbank</span></div>
+    <div class="fz-load"><i class="fz-spin"></i></div>
+    <div class="fz-bot"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12H4M10 6l-6 6 6 6"/></svg><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="opacity:.35"><path d="M4 12h16M14 6l6 6-6 6"/></svg><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 15V4M8 8l4-4 4 4M6 11H5a1 1 0 0 0-1 1v7a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-7a1 1 0 0 0-1-1h-1"/></svg><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"><rect x="4" y="7" width="13" height="13" rx="2.5"/><path d="M8 4h10a2 2 0 0 1 2 2v10" stroke-linecap="round"/></svg><svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><circle cx="5" cy="12" r="1.7"/><circle cx="12" cy="12" r="1.7"/><circle cx="19" cy="12" r="1.7"/></svg></div>
+  </div>
+  <div class="fz-chip" aria-hidden="true"><span class="o">${t.fzopen}</span><span class="b">${t.fzback}</span></div>` : ''}
   <div class="dim"></div>
   <div class="island" data-role="island">
     ${hum ? '' : '<div class="bglow"></div>'}
@@ -906,7 +1016,7 @@ function lg1Gap(cam) {
   const l1 = false;   /* Logo 1: o logotipo fica fora do oval, sem corte no contorno */
   phone.querySelectorAll('.lg1gap').forEach(r => { r.setAttribute('x', gx[0]); r.setAttribute('width', l9 || l6 || l1 ? 0 : gx[1]); });   /* Logo 4/5/6: o retângulo dá lugar ao trapézio (lg1gap9) */
   const g1 = phone.querySelector('#lg1m1 .lg1gap9'), g2 = phone.querySelector('#lg1m2 .lg1gap9');
-  if (g1) g1.setAttribute('d', l9 ? lg9Poly(0, 0, 2.7, 2.7) : l6 ? lg9Poly(0, 0, 2.2, 2.2, HW6, ovScale()) : l1 ? lg1Poly(0, 0) : ''); if (g2) g2.setAttribute('d', l9 ? lg9Poly(0, -top9, 2.7, 2.7) : l6 ? lg9Poly(0, -top9, 2.2, 2.2, HW6, ovScale()) : l1 ? lg1Poly(0, -top9) : '');
+  if (g1) g1.setAttribute('d', l9 ? lg9Poly(0, 0, ringSW('o9') / 2, ringSW('o9') / 2, lg9Data().hw * LG9_LS(), ovScale()) : l6 ? lg9Poly(0, 0, 2.2, 2.2, HW6, ovScale()) : l1 ? lg1Poly(0, 0) : ''); if (g2) g2.setAttribute('d', l9 ? lg9Poly(0, -top9, ringSW('o9') / 2, ringSW('o9') / 2, lg9Data().hw * LG9_LS(), ovScale()) : l6 ? lg9Poly(0, -top9, 2.2, 2.2, HW6, ovScale()) : l1 ? lg1Poly(0, -top9) : '');
   if (l9 || l6 || l1) phone.style.setProperty('--lg9m', 'url("data:image/svg+xml,' + encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 277 429" preserveAspectRatio="none"><path fill-rule="evenodd" d="M-60 -60H340V500H-60Z${l9 ? lg9Poly(-27, -36.5, 2.5, 6.5) : l1 ? lg1Poly(-27, -36.5) : lg9Poly(-27, -36.5, 2.5, 5.5, HW6, 1)}"/></svg>`) + '")');
   const fg = phone.querySelector('.fovg'); if (fg) { if (on && app.j === '2') fg.setAttribute('mask', 'url(#lg1m1)'); else fg.removeAttribute('mask'); }
   if (cloud.g) {
@@ -916,7 +1026,7 @@ function lg1Gap(cam) {
 }
 function lg1Tick(d) {
   const lgt = (app.j === '3' ? app.opts.hth : app.opts.qth) === 'dark' ? 'dark' : 'light'; if (phone.dataset.lgt !== lgt) phone.dataset.lgt = lgt;   /* tema do card (claro/escuro) para a cor do Logo 1 */
-  const lv = lgBase(app.opts.lgv), sw = lv === 'o9' ? '5.4' : '4.4';   /* Logo 4: o traço do oval fica um pouco mais grosso */
+  const lv = lgBase(app.opts.lgv), sw = String(ringSW(lv));   /* Logo 4: o traço do oval fica um pouco mais grosso */
   if (fovLine && fovLine.getAttribute('stroke-width') !== sw) fovLine.setAttribute('stroke-width', sw);
   if (cloud && cloud.sol && cloud.sol.getAttribute('stroke-width') !== sw) cloud.sol.setAttribute('stroke-width', sw);
   if ((lv !== 'o1' && lv !== 'o2' && lv !== 'o9') || (d.j !== '2' && d.j !== '3') || !(+d.cam >= 1 && +d.cam <= 4)) { for (const t of phone.querySelectorAll('.lg2, .lg9')) if (t.style.opacity) { t.style.opacity = ''; t.style.transition = ''; } return; }
@@ -932,6 +1042,8 @@ function lg1Tick(d) {
 }
 /* Logo 4: "Human" <-> "Token" (glifos do logo), letra por letra com um embaralhar rápido entre as duas palavras, em loop */
 const lgBase = v => v === 'o10' || v === 'o11' ? 'o9' : v;   /* Logo 5 (caixa baixa) e Logo 6 (caixa alta) são o Logo 4 com outros glifos */
+const ringSW = lv => lv === 'o9' ? (app.full ? 3.8 : 5.4) : (app.full ? 3.2 : 4.4);   /* espessura do traço do oval; no Link (oval menor) o traço é mais fino */
+const LG9_LS = () => app.full ? .84 : 1;   /* Link (tela cheia): o Logo 2 um pouco menor */
 const LG9_TS = 4.2, LG9_TK = 1, LG9_TR = 3.5;   /* contorno, escala e espaçamento extra do "Token" (para ter o mesmo peso, altura e largura do "Human") */
 let LG9D = null, lg9S = { t0: -1, key: [], x: [] };
 const LG9C = {};
@@ -1016,7 +1128,7 @@ function lg9Tick(now, d) {
   const el = lgBase(app.opts.lgv) === 'o9' && phone.querySelector('.lg9');
   if (!el || (d.j !== '2' && d.j !== '3') || !(+d.cam >= 1 && +d.cam <= 4) || !(parseFloat(getComputedStyle(el).opacity) > .01)) { lg9S.t0 = -1; return; }
   if (lg9S.t0 < 0) lg9S.t0 = now;
-  const K = .165, YM = 34.6, H0 = 2.6, HOLD = 2.2, SCR = .55, SLOT = .3, STAG = .04, D = lg9Data(), e = RM ? 99 : (now - lg9S.t0) / 1000;
+  const K = .165 * LG9_LS(), YM = 34.6, H0 = 2.6, HOLD = 2.2, SCR = .55, SLOT = .3, STAG = .04, D = lg9Data(), e = RM ? 99 : (now - lg9S.t0) / 1000;
   /* "Human" só um instante, assim que o oval abre; troca uma única vez para "Token" (antes de o oval ficar verde) e fica nele */
   let from = 0, to = 0, ts = -1;
   if (e >= H0) { to = 1; if (e < H0 + STAG * 4 + SLOT) { from = 0; ts = e - H0; } else from = 1; }
@@ -1029,7 +1141,7 @@ function lg9Tick(now, d) {
       if (p <= 0) { g = gf; x = gf.off; } else if (p >= 1) { g = gt; x = gt.off; } else if (i === 4) { g = gt; x = gt.off; } /* o "n" é sempre o mesmo: não gira nem se mexe */ else { g = D.all[(Math.imul(Math.floor(now / 55) + 1, 2654435761) + i * 97 >>> 0) % 10]; x = gf.off + (gt.off - gf.off) * sm(p); }
     }
     if (lg9S.key[i] !== g.d || !sl.firstChild) {   /* !firstChild: se o SVG do logo foi recriado (as letras que não mudam, como o "n", ficariam sem desenho) */ lg9S.key[i] = g.d; sl.innerHTML = g.tok ? `<path d="${g.d}" stroke="currentColor" stroke-width="${g.sw || LG9_TS}" stroke-linejoin="miter" transform="translate(0 ${69 - YM}) scale(${LG9_TK}) translate(${-g.gc} -69)"/>` : `<path d="${g.d}" transform="translate(${-g.gc} ${-YM})"/>`; }
-    if (lg9S.x[i] !== x || !sl.hasAttribute('transform')) { lg9S.x[i] = x; const q = lgArc(x * K); sl.setAttribute('transform', `matrix(${(q.tx * K).toFixed(4)} ${(q.ty * K).toFixed(4)} ${(q.nx * K).toFixed(4)} ${(q.ny * K).toFixed(4)} ${q.x.toFixed(2)} ${q.y.toFixed(2)})`); }
+    if (lg9S.x[i] !== x || !sl.hasAttribute('transform')) { lg9S.x[i] = x; const q = lgArc(x * K, ovScale()); sl.setAttribute('transform', `matrix(${(q.tx * K).toFixed(4)} ${(q.ty * K).toFixed(4)} ${(q.nx * K).toFixed(4)} ${(q.ny * K).toFixed(4)} ${q.x.toFixed(2)} ${q.y.toFixed(2)})`); }
   });
 }
 /* O logo cresce junto com o oval: a mesma transformação (centro e escala) do contorno atual é aplicada ao logo, que está na posição final do oval aberto */
@@ -1045,6 +1157,7 @@ function lgOpenTick(d) {
   if (d.j === '2' && d.fx === 'on') g = fovGeo; else if (d.j === '3' && d.theme === 'dark' && d.fx === 'on') g = ovGeo;
   else { const ow = phone.querySelector('.owrap'), isl = phone.querySelector('.island'); if (ow && isl) { const a = ow.getBoundingClientRect(), b = isl.getBoundingClientRect(), k = b.width / 331 || 1; g = { cx: (a.left + a.width / 2 - b.left) / k, cy: (a.top + a.height / 2 - b.top) / k, sx: a.width / (277 * k * ovScale()), sy: a.height / (429 * k * ovScale()), os: ovScale() }; } }
   if (!g) { if (el.style.transform) el.style.transform = ''; clr6(); return; }
+  let gty = 0; if (app.full) { const hs = phone.querySelector('.hsv'); gty = hs ? parseFloat((getComputedStyle(hs).translate || '').split(' ')[1]) || 0 : 0; g = { ...g, cy: g.cy + gty }; }   /* Link: o oval (partículas) foi deslocado na vertical por CSS; o logo acompanha */
   const L = el.offsetLeft, T = el.offsetTop, top = 10 - (phone.dataset.foot === 'off' ? 12 : 8);
   el.style.transformOrigin = '0 0';
   if (n === 6) {   /* Logo 2: não distorce; fica na base do oval (escala uniforme) e o corte do contorno vai junto */
@@ -1061,10 +1174,11 @@ function lgOpenTick(d) {
   el.style.transform = `translate(${(g.cx + g.sx * (L - 165.5) - L).toFixed(2)}px, ${(g.cy + g.sy * (T - 251) - T).toFixed(2)}px) scale(${g.sx.toFixed(4)}, ${g.sy.toFixed(4)})`;
   if (n === 1 || n === 9) {   /* o corte do contorno acompanha o texto */
     const tf = (cy0, ay) => `translate(${g.cx.toFixed(2)} ${cy0.toFixed(2)}) scale(${g.sx.toFixed(4)} ${g.sy.toFixed(4)}) translate(-165.5 ${-ay})`;
-    const r1 = phone.querySelector('#lg1m1 .lg1gap'); if (r1) r1.setAttribute('transform', tf(g.cy, 251));
-    const r2 = phone.querySelector('#lg1m2 .lg1gap'); if (r2) r2.setAttribute('transform', tf(g.cy - top, 251 - top));
-    const q1 = phone.querySelector('#lg1m1 .lg1gap9'); if (q1) q1.setAttribute('transform', tf(g.cy, 251));
-    const q2 = phone.querySelector('#lg1m2 .lg1gap9'); if (q2) q2.setAttribute('transform', tf(g.cy - top, 251 - top));
+    const dyo = 0;   /* Logo 2 no Link (oval menor): o vão do contorno sobe até a base do oval menor, sem encolher */
+    const r1 = phone.querySelector('#lg1m1 .lg1gap'); if (r1) r1.setAttribute('transform', tf(g.cy - gty + dyo, 251));
+    const r2 = phone.querySelector('#lg1m2 .lg1gap'); if (r2) r2.setAttribute('transform', tf(g.cy - gty - top + dyo, 251 - top));
+    const q1 = phone.querySelector('#lg1m1 .lg1gap9'); if (q1) q1.setAttribute('transform', tf(g.cy - gty + dyo, 251));
+    const q2 = phone.querySelector('#lg1m2 .lg1gap9'); if (q2) q2.setAttribute('transform', tf(g.cy - gty - top + dyo, 251 - top));
   }
 }
 const lgSvg = k => k === 9 ? lg9Svg() : k === 1 ? lg1ArcSvg() : k === 2 ? lg2Svg() : k === 8 ? lg8Svg() : k === 7 ? lg7Svg() : k === 6 ? lg6Svg() : k === 5 ? lg5Svg() : k === 4 ? lg4Svg() : `<svg viewBox="0 0 ${LG[k].w} ${LG[k].h}" aria-hidden="true">${k === 2 ? `<path class="lgh" d="${LG[2].dh}"/><path transform="translate(-29.55 0)" d="${LG[2].dt}"/>` : `<path${k === 4 ? ' fill-rule="evenodd"' : ''} d="${LG[k].d}"/>`}</svg>`;
@@ -1108,6 +1222,7 @@ const U = {
       '3': { tab: 'Human Token', name: 'Human Token', lead: 'Um card desce sobre a tela escurecida com o botão “Verificar com um olhar”. Ao tocar, ele estica e abre o oval da selfie. Termina em “Verificado”.' },
       '5': { tab: 'Human Token - Lite', name: 'Human Token - Lite', lead: 'O card desce direto, mostra um loading, abre o oval, faz a captura e termina no sucesso.' },
       '6': { tab: 'Button', name: 'Button', lead: 'O card desce direto, mostra um loading, abre o oval, faz a captura e termina no sucesso.' },
+      '7': { tab: 'Link', name: 'Link', lead: 'O banner abre uma nova janela do navegador; a experiência com termos ocupa a tela inteira (Light ou Dark).' },
       '4': { tab: 'Liveness', name: 'Liveness', lead: 'Um card desce sobre a tela escurecida com o botão “Verificar com um olhar”. Ao tocar, ele abre o oval da selfie e termina só com o ícone de sucesso animado.' }
     }
   },
@@ -1120,6 +1235,7 @@ const U = {
       '3': { tab: 'Human Token', name: 'Human Token', lead: 'A card drops over the dimmed screen with the “Verify with a look” button. On tap it stretches and opens the selfie oval. It ends on “Verified”.' },
       '5': { tab: 'Human Token - Lite', name: 'Human Token - Lite', lead: 'The card drops in directly, shows a loading state, opens the oval, captures and ends on success.' },
       '6': { tab: 'Button', name: 'Button', lead: 'The card drops in directly, shows a loading state, opens the oval, captures and ends on success.' },
+      '7': { tab: 'Link', name: 'Link', lead: 'The banner opens a new browser window; the with-terms experience takes the full screen (Light or Dark).' },
       '4': { tab: 'Liveness', name: 'Liveness', lead: 'A card drops over the dimmed screen with the “Verify with a look” button. On tap it opens the selfie oval and ends on the animated success icon only.' }
     }
   }
@@ -1155,6 +1271,11 @@ const JOURNEYS = {
     hash: 'experiencia-6', tab: 'Button', name: 'Button',
     lead: '',
     options: []
+  },
+  '7': {   /* Direct Access: clicar no banner abre outra janela do navegador (animação de troca de aba) com a experiência "With terms" em tela cheia */
+    hash: 'experiencia-7', tab: 'Link', name: 'Link',
+    lead: '',
+    options: []
   }
 };
 const OPTIONS = {
@@ -1166,7 +1287,7 @@ const OPTIONS = {
 
 /* Logo padrão desta versão (sem chaveamento Unico default / White Label): 'nof' */
 const DEFAULT_LOGO = 'nof';
-const app = { j: '1', sel: '1', lite: false, lang: 'en', opts: { dim: 'on', shake: 'on', frame: 'two', speed: '1', logo: DEFAULT_LOGO, lgv: 'o1', fx: 'on', th: 'light', qth: 'light', hth: 'light', hfx: 'on' }, idx: 0, timer: null, playing: false, steps: [], states: [], labeled: [] };
+const app = { j: '1', sel: '1', lite: false, full: false, lang: 'en', opts: { dim: 'on', shake: 'on', frame: 'two', speed: '1', logo: DEFAULT_LOGO, lgv: 'o1', fx: 'on', th: 'light', qth: 'light', hth: 'light', hfx: 'on' }, idx: 0, timer: null, playing: false, steps: [], states: [], labeled: [] };
 const $ = id => document.getElementById(id);
 const phone = $('phone'), frame = $('frame'), panel = $('panel'), stage = $('stage');
 
@@ -1176,10 +1297,10 @@ function buildSteps() {
   /* Tempos medidos no vídeo quiet-liveness (clique em 2,2 s). */
   const hum = app.j === '3';
   const st = hum ? [
-    { label: L.home, dur: 0, s: { screen: 'home', dim: 0, island: 'off', ball: 0, txt: 0, mode: 'intro', cam: 0, err: 0, press: 0, open: 0 } },
-    { dur: 650, s: { dim: 1 } },
-    ...(app.opts.th === 'dark' ? [{ label: L.card, dur: 0, s: { island: 'pill', open: 1 } }] : [{ label: L.card, dur: 130, s: { island: 'pill', open: 0 } }, { dur: 0, s: { open: 1 } }]),
-    { dur: 260, s: { press: 1 } },
+    { label: L.home, dur: 0, s: { screen: 'home', dim: 0, island: 'off', ball: 0, txt: 0, mode: 'intro', cam: 0, err: 0, press: 0, open: 0, fz: 'home' } },
+    ...(app.full ? [{ label: L.tabopen, dur: 1500, s: { fz: 'tabopen' } }, { label: L.fzload, dur: 1700, s: { fz: 'load' } }] : [{ dur: 650, s: { dim: 1 } }]),
+    ...(app.full ? [{ label: L.card, dur: 0, s: { fz: 'page', island: 'pill', open: 1 } }] : app.opts.th === 'dark' ? [{ label: L.card, dur: 0, s: { island: 'pill', open: 1 } }] : [{ label: L.card, dur: 130, s: { island: 'pill', open: 0 } }, { dur: 0, s: { open: 1 } }]),
+    { dur: app.full && lgBase(app.opts.lgv) === 'o9' ? 380 : 260, s: { press: 1 } },   /* Link: no toque a bolinha preta se fecha indo para o centro, junto com as partículas */
     { label: L.camera, dur: lgBase(app.opts.lgv) === 'o9' ? 1700 : 800, s: { island: 'exp', cam: 1, press: 0, mode: 'cam' } }
   ] : [
     { label: L.home, dur: 0, s: { screen: 'home', dim: 0, island: 'off', ball: 0, txt: 0, mode: 'verify', cam: 0, err: 0, press: 0 } },
@@ -1218,8 +1339,9 @@ function buildSteps() {
   /* o ícone de sucesso da pílula NÃO some antes da saída: a bola continua ligada e sobe junto com a pílula (ela só é desligada na volta ao início, na etapa Home) */
   /* dark: o fundo escuro some junto com o card (na mesma etapa e com o mesmo tempo de saída) */
   const dkExit = (app.j === '3' && app.opts.th === 'dark') || dkFb;
-  st.push({ dur: dkExit ? 600 : 1140, s: dkExit ? { island: 'off', dim: 0 } : { island: 'off' } });
-  if (!dkExit) st.push({ dur: 100, s: { dim: 0 } });
+  if (app.full) { st.push({ label: L.tabback, dur: 1500, s: { island: 'off', dim: 0, fz: 'tabback' } }); st.push({ dur: 60, s: { fz: 'home' } }); }
+  else { st.push({ dur: dkExit ? 600 : 1140, s: dkExit ? { island: 'off', dim: 0 } : { island: 'off' } });
+  if (!dkExit) st.push({ dur: 100, s: { dim: 0 } }); }
   st.push({ label: L.requesting, dur: 1500, s: { screen: 'spin' } });
   st.push({ label: L.done, dur: 0, s: { screen: 'done' } });
   let acc = {};
@@ -1234,7 +1356,7 @@ function paint() {
   phone.dataset.screen = s.screen;
   phone.dataset.dim = app.opts.dim === 'off' ? 0 : s.dim;
   phone.dataset.island = s.island; phone.dataset.ball = s.ball; phone.dataset.mode = s.mode;
-  phone.dataset.btn = app.sel === '6' ? '1' : '0'; phone.dataset.cam = s.cam; phone.dataset.err = s.err; phone.dataset.txt = s.txt; phone.dataset.logo = app.opts.logo; phone.dataset.lgv = lgBase(app.opts.lgv); phone.dataset.j = app.j; phone.dataset.open = s.open || 0; phone.dataset.fx = app.j === '3' ? app.opts.hfx : app.opts.fx;   /* Human Token: com partículas (padrão) ou com as fileiras de bolinhas */ phone.dataset.theme = app.j === '3' ? app.opts.th : 'light'; phone.dataset.qth = app.j === '1' || app.j === '2' ? app.opts.qth : 'light'; phone.dataset.tone = app.j === '3' ? app.opts.hth : 'dark'; phone.dataset.foot = (app.lite ? app.opts.logo !== 'com' : ((app.j === '3' || app.j === '2') && app.opts.logo === 'nof')) ? 'off' : 'on';   /* Sem termos: Unico default = Logo 3 no oval (sem rodapé); White Label = logo do cliente no rodapé */ phone.dataset.press = s.press || 0; phone.dataset.lite = app.lite ? 1 : 0; phone.dataset.idle = app.idx === 0 ? 1 : 0;
+  phone.dataset.btn = app.sel === '6' ? '1' : '0'; phone.dataset.full = app.full ? '1' : '0'; phone.dataset.fz = s.fz || ''; phone.dataset.cam = s.cam; phone.dataset.err = s.err; phone.dataset.txt = s.txt; phone.dataset.logo = app.opts.logo; phone.dataset.lgv = lgBase(app.opts.lgv); phone.dataset.j = app.j; phone.dataset.open = s.open || 0; phone.dataset.fx = app.j === '3' ? app.opts.hfx : app.opts.fx;   /* Human Token: com partículas (padrão) ou com as fileiras de bolinhas */ phone.dataset.theme = app.j === '3' ? app.opts.th : 'light'; phone.dataset.qth = app.j === '1' || app.j === '2' ? app.opts.qth : 'light'; phone.dataset.tone = app.j === '3' ? app.opts.hth : 'dark'; phone.dataset.foot = (app.lite ? app.opts.logo !== 'com' : ((app.j === '3' || app.j === '2') && app.opts.logo === 'nof')) ? 'off' : 'on';   /* Sem termos: Unico default = Logo 3 no oval (sem rodapé); White Label = logo do cliente no rodapé */ phone.dataset.press = s.press || 0; phone.dataset.lite = app.lite ? 1 : 0; phone.dataset.idle = app.idx === 0 ? 1 : 0;
   l4Sync(+s.cam); lg1Gap(+s.cam);
   const island = phone.querySelector('.island');
   if (s.shake && island.animate) island.animate([{ translate: '0 0' }, { translate: '10px 0', offset: .2 }, { translate: '-10px 0', offset: .45 }, { translate: '6px 0', offset: .7 }, { translate: '0 0' }], { duration: 600, easing: 'ease' });
@@ -1318,7 +1440,7 @@ function ptSuccess(now) {
    fecham no ícone de sucesso de partículas da pílula (anel + check), como no Human Token. Coordenadas no sistema da ilha (331 x 510). */
 let fovGeo = null, ovGeo = null;
 /* Logo 2: o oval fica um pouco maior (4%), para o contorno encostar no meio do logo; os outros logos usam o tamanho original */
-const ovScale = () => app.opts.lgv === 'o6' && (app.j === '2' || app.j === '3') ? 1.07 : 1;   /* geometria atual do oval de partículas (centro e escala, em coordenadas do card): os logos crescem junto com ele */
+const ovScale = () => app.full && app.j === '3' ? .78 : app.opts.lgv === 'o6' && (app.j === '2' || app.j === '3') ? 1.07 : 1;   /* geometria atual do oval de partículas (centro e escala, em coordenadas do card): os logos crescem junto com ele */
 let fov = [], fovKey = '', fovT0 = 0, fovLast = 0, fovCol = [141, 141, 146], fovG = null, fovLine = null, fovS = 0, fovS0 = 0;
 /* Oval de partículas: quando termina de abrir as partículas viram um traço sólido (contorno); ao fechar para a tela de sucesso o traço volta a ser partículas */
 const SOLID_AT = .3, SOLID_DUR = .55, solidE = (x) => { x = Math.min(1, Math.max(0, x)); return x * x * (3 - 2 * x); }, solidLine = (so) => { const y = Math.min(1, so * 1.2); return y * y * (3 - 2 * y); }, SOLID_BACK = .1, BREAK = .2;   /* BREAK: no sucesso, o traço vira partículas e elas ficam um instante no oval (que ainda não encolheu) antes de se juntarem no ícone */
@@ -1585,6 +1707,7 @@ function humSet(cs) {
 }
 /* [Future] - Human Token (dark): as partículas da nuvem se juntam e ficam o tempo todo como o contorno do oval (só a cor muda: cinza → laranja → verde);
    no sucesso, o contorno de partículas se transforma no ícone de sucesso (anel com check, em grãos verdes). */
+let pressT0 = 0;
 let ovKey = '', ovT0 = 0, ovLast = 0, ovOrder = null, ovCol = [141, 141, 146], ovS = 0, ovS0 = 0;
 const OV_GRAY = [141, 141, 146], OV_ORANGE = [238, 145, 57], OV_GREEN = [17, 214, 145];
 function ovReset() { ovKey = ''; ovLast = 0; ovOrder = null; ovS = 0; ovS0 = 0; if (cloud.sol) cloud.sol.setAttribute('opacity', 0); for (const q of cloud) if (q.pc) q.c.style.fill = q.pc; }
@@ -1602,19 +1725,29 @@ function ovInit(oy) {
 const hDy = d => d.j === '3' && d.theme === 'dark' ? 9.5 : 0;
 /* Logo 2 (o9) no Human Token: ao tocar em "Verify with a look" as partículas entram na bola, o card abre (com a marca) e o oval se forma a partir do logo, por baixo, fechando ao mesmo tempo pelos dois lados até se encontrar em cima; depois vira traço sólido sem pausa */
 const O9A = .4, O9T0 = .52, O9D = .85, O9E = 1.65;
+const O9TT = .42;   /* duração do fechamento (rápido): o toque (.38 s) + um pouquinho da abertura */
+let pressEl = 0;
+const O9ease = x => { x = Math.min(1, Math.max(0, x)); return x * x * (3 - 2 * x); };
+/* leva a partícula (posição de origem ox0/oy0) para o centro, diminuindo; u = 0..1 do fechamento */
+function O9pull(q, u, live) {
+  u = Math.min(1, Math.max(0, u)); const k = O9ease(u), sc = 1 - .97 * k, dx = (q.ox0 === undefined ? q.sx : q.ox0) - 165.5, dy = (q.oy0 === undefined ? q.sy : q.oy0) - 103;
+  q.x = 165.5 + dx * sc; q.y = 103 + dy * sc;
+  const r0 = live ? parseFloat(q.c.getAttribute('r')) : q.r0, o0 = live ? parseFloat(q.c.getAttribute('opacity')) : q.op0;   /* live: no toque a nuvem ainda é desenhada quadro a quadro (r e opacidade vêm dela) */
+  q.c.setAttribute('r', (r0 * (1 - .45 * k)).toFixed(2));
+  q.c.setAttribute('opacity', (o0 * (1 - O9ease((u - .55) / .45))).toFixed(3));
+}
 function ovO9(now, e, oy, dd, dt) {
   const sm = (x) => { x = Math.min(1, Math.max(0, x)); return x * x * (3 - 2 * x); };
   const OS = ovScale(), rx = 136 * OS, ry = 212 * OS, cy = 241.5 + oy;
   const R = sm((e - O9T0) / O9D) * 1.15, so = solidE((e - (O9T0 + O9D * .7)) / .5);
   ovS = so; ovGeo = { cx: 165.5, cy: cy + 10 - dd, sx: 1, sy: 1, os: OS };
   const kc = 1 - Math.exp(-dt / 140); for (let j = 0; j < 3; j++) ovCol[j] += (OV_GRAY[j] - ovCol[j]) * kc;
-  const col = 'rgb(' + ovCol.map(Math.round).join(',') + ')', HP = Math.PI / 2;
+  const col = 'rgb(' + ovCol.map(Math.round).join(',') + ')', HP = Math.PI / 2, pc = Math.min(1, bezier(.3, 1, .4, 1, Math.min(1, e / .75)) / .992);
+  { const kb = O9ease((pressEl + e) / O9TT); humEls.core.setAttribute('r', (33.5 * (1 - kb)).toFixed(2)); humSet(Math.max(0, 1 - kb)); }
   for (const q of cloud) {
-    if (e < O9A) {   /* as partículas entram na bola */
-      const u = e / O9A, k = sm(u);
-      q.c.setAttribute('cx', (q.sx + (165.5 - q.sx) * k).toFixed(2)); q.c.setAttribute('cy', (q.sy + (103 - q.sy) * k).toFixed(2));
-      q.c.setAttribute('r', (q.r0 * (1 - .4 * k)).toFixed(2));
-      q.c.setAttribute('opacity', (q.op0 * (1 - sm((u - .5) / .5))).toFixed(3)); q.c.style.fill = q.pc;
+    if (e < O9A) {   /* o fechamento continua: as partículas (e a bola) seguem para o centro */
+      O9pull(q, (pressEl + e) / O9TT); q.y += 146 * pc;   /* acompanha o deslocamento da bola (146 px) enquanto o quadro sobe: o ponto de chegada fica no centro do oval */
+      q.c.setAttribute('cx', q.x.toFixed(2)); q.c.setAttribute('cy', q.y.toFixed(2)); q.c.style.fill = q.pc;
       continue;
     }
     let dlt = q.ta - HP; dlt = Math.atan2(Math.sin(dlt), Math.cos(dlt));   /* distância angular até o logo (embaixo): sinal = lado */
@@ -1665,9 +1798,9 @@ function ovalTick(now, d) {
       if (was !== 'cam') ovInit(oy);
       for (const q of cloud) { q.x = 165.5 + (136 * ovScale() + q.rs) * Math.cos(q.ta); q.y = 241.5 + oy + (212 * ovScale() + q.rs) * Math.sin(q.ta); q.c.setAttribute('r', q.rr.toFixed(2)); }
     }
-    const K = 160 / 46, ICX = 165.5, ICY = 165 - (10 - dd) - 3.67;   /* -3,67: compensação de 2,2 px na tela (o card fica a 60%) */
+    const K = 160 / 46, ICX = 165.5, FS = app.full ? .56 : 1, FYD = app.full ? 241.5 + oy + 11.5 - (165 - (10 - dd) - 3.67) : 0, ICY = 165 - (10 - dd) - 3.67 + FYD;   /* Link (tela cheia): o ícone de sucesso fica no centro do oval, não no topo */   /* -3,67: compensação de 2,2 px na tela (o card fica a 60%) */
     const num = (str) => (str.match(/\d+/g) || [255, 255, 255]).slice(0, 3).map(Number);
-    const D = o.dots.map((t, n) => ({ x: 85.5 + t.tx * K, y: 85 + t.ty * K - (10 - dd) - 3.67, r: parseFloat(t.c.getAttribute('r')) * K, col: num(t.c.style.fill), op: t.o, chk: n >= 150 }));   /* os 150 primeiros grãos do ícone são o anel, os 70 últimos o check */
+    const D = o.dots.map((t, n) => ({ x: ICX + (85.5 + t.tx * K - ICX) * FS, y: ICY + (85 + t.ty * K - (10 - dd) - 3.67 + FYD - ICY) * FS, r: parseFloat(t.c.getAttribute('r')) * K * FS, col: num(t.c.style.fill), op: t.o, chk: n >= 150 }));   /* os 150 primeiros grãos do ícone são o anel, os 70 últimos o check */
     const ang = (x, y) => Math.atan2(y - ICY, x - ICX), byAng = (u, v) => ang(u.x, u.y) - ang(v.x, v.y);
     const RT = D.filter(t => !t.chk).sort(byAng), CT = D.filter(t => t.chk).sort(byAng);
     const taken = new Set();
@@ -1679,7 +1812,7 @@ function ovalTick(now, d) {
     for (const q of cloud) {
       q.chk = cs.has(q); q.fcol = (lightH() ? OV_GREEN_L : OV_GREEN).slice(); q.pr = parseFloat(q.c.getAttribute('r')); q.pop = parseFloat(q.c.getAttribute('opacity')) || 1; q.dl = .03 + Math.random() * .22; q.kk = .06 + Math.random() * .05;
       if (!taken.has(q)) {
-        const a = q.ta, rr = 17 * K + (Math.random() + Math.random() - 1) * 3;
+        const a = q.ta, rr = (17 * K + (Math.random() + Math.random() - 1) * 3) * FS;
         q.tx = ICX + Math.cos(a) * rr; q.ty = ICY + Math.sin(a) * rr;
         if (cs.has(q)) { q.dl2 = .62 + Math.random() * .32; } else { q.tr = q.pr * .6; q.tcol = [39, 199, 133]; q.to = 0; }
       }
@@ -1743,6 +1876,18 @@ function humTick(now, d) {
   humEls.core.setAttribute('r', (33.5 * cs).toFixed(2)); humSet(Math.max(0, cs));
   const v = cl((e - .65) / .75);
   drawCloud(now / 1000, 1 - Math.pow(1 - v, 3));
+  /* Link (só Logo 2): ao tocar no botão, a bolinha preta (com o ícone) e a nuvem de partículas se fecham juntas, diminuindo rápido, indo para o centro; o fechamento continua na abertura do card (ovO9) */
+  if (app.full && lgBase(app.opts.lgv) === 'o9' && d.press === '1' && d.fx !== 'off') {
+    if (!pressT0) pressT0 = now;
+    pressEl = RM ? O9TT : (now - pressT0) / 1000;
+    const kb = O9ease(pressEl / O9TT);
+    humEls.core.setAttribute('r', (33.5 * cs * (1 - kb)).toFixed(2)); humSet(Math.max(0, cs * (1 - kb)));
+    for (const q of cloud) {
+      q.ox0 = q.x; q.oy0 = q.y;
+      O9pull(q, pressEl / O9TT, true);
+      q.c.setAttribute('cx', q.x.toFixed(2)); q.c.setAttribute('cy', q.y.toFixed(2));
+    }
+  } else pressT0 = 0;
   if (d.fx === 'off') {
     /* sem partículas: fileiras de bolinhas cinza em volta da bola, pulsando como no Quiet Liveness */
     /* as bolinhas só começam a sumir quando o oval abre (assim dá para ver elas aumentando) */
@@ -1915,7 +2060,7 @@ function renderPanel() {
     ${opts ? `<div class="sec"><h3>Fluxo</h3>${opts}</div>` : ''}`;   /* sem título "Logo": as variantes (Unico default / White Label) ficam logo abaixo do Light/Dark */
   panel.querySelectorAll('.menu [data-j]').forEach(b => b.addEventListener('click', () => {
     const h = JOURNEYS[b.dataset.j].hash;
-    if (b.dataset.j === '4' || b.dataset.j === '5' || b.dataset.j === '6') { if (b.dataset.j === '4') { app.opts.hth = 'light'; app.opts.hfx = 'on'; app.opts.lgv = 'o1'; } else { app.opts.qth = 'light'; app.opts.fx = 'on'; app.opts.logo = DEFAULT_LOGO; app.opts.lgv = 'o1'; } if (location.hash === '#' + h) { refresh(false); return; } }   /* clicar no Human Token sempre volta para Dark + UX with particles */
+    if (b.dataset.j === '4' || b.dataset.j === '5' || b.dataset.j === '6' || b.dataset.j === '7') { if (b.dataset.j === '4' || b.dataset.j === '7') { app.opts.hth = 'light'; app.opts.hfx = 'on'; app.opts.lgv = 'o1'; } else { app.opts.qth = 'light'; app.opts.fx = 'on'; app.opts.logo = DEFAULT_LOGO; app.opts.lgv = 'o1'; } if (location.hash === '#' + h) { refresh(false); return; } }   /* clicar no Human Token sempre volta para Dark + UX with particles */
     location.hash = h;
   }));
   const pl = panel.querySelector('#play');   /* play ao lado do título selecionado, no canto direito */
@@ -1952,10 +2097,10 @@ function fromHash() {
   const h = location.hash.replace('#', '');
   const j = Object.keys(JOURNEYS).find(k => JOURNEYS[k].hash === h && (!JOURNEYS[k].hidden || k === '2' || k === '5')) || '1';   /* o fallback (2) não tem item no menu: é um toggle dentro do Quiet Liveness */
   if (j !== app.sel || !app.steps.length) {
-    if (j !== app.sel && !((j === '1' || j === '2') && (app.sel === '1' || app.sel === '2')) && !((j === '4' || j === '5') && (app.sel === '4' || app.sel === '5'))) { app.opts.logo = DEFAULT_LOGO; if (j === '4') { app.opts.hth = 'light'; app.opts.hfx = 'on'; } if (j === '5' || j === '6') { app.opts.qth = 'light'; app.opts.fx = 'on'; app.opts.logo = DEFAULT_LOGO; app.opts.lgv = 'o1'; } }   /* A Liveness sempre abre no Light e com partículas; o Lite sempre abre no Light e sem partículas */
+    if (j !== app.sel && !((j === '1' || j === '2') && (app.sel === '1' || app.sel === '2')) && !((j === '4' || j === '5') && (app.sel === '4' || app.sel === '5'))) { app.opts.logo = DEFAULT_LOGO; if (j === '4' || j === '7') { app.opts.hth = 'light'; app.opts.hfx = 'on'; } if (j === '5' || j === '6') { app.opts.qth = 'light'; app.opts.fx = 'on'; app.opts.logo = DEFAULT_LOGO; app.opts.lgv = 'o1'; } }   /* A Liveness sempre abre no Light e com partículas; o Lite sempre abre no Light e sem partículas */
     if (j === '2' && app.sel !== '2') app.opts.lgv = 'o1';   /* o padrão dos logos é sempre a versão 2 (Logo 2) */
-    app.sel = j; app.j = j === '4' ? '3' : j === '5' || j === '6' ? '2' : j; app.lite = j === '5' || j === '6';   /* a Experiência 4 é a Experiência 3 na versão dark */
-    app.opts.th = j === '4' ? 'dark' : 'light';
+    app.sel = j; app.j = j === '4' || j === '7' ? '3' : j === '5' || j === '6' ? '2' : j; app.lite = j === '5' || j === '6'; app.full = j === '7';   /* a Experiência 4 é a Experiência 3 na versão dark */
+    app.opts.th = j === '4' || j === '7' ? 'dark' : 'light';
     refresh();
   }
 }
