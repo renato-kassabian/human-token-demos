@@ -278,7 +278,7 @@ button { font: inherit; color: inherit; }
 .lgo svg { display: block; width: 100%; height: auto; fill: currentColor; }
 /* Logo 1: texto em arco por fora do oval (embaixo), em cinza; ocupa a área do card (331 x 530) para usar as mesmas coordenadas do oval */
 .lg1 { left: 50%; width: 84px; margin-left: -42px; top: 492px; color: #a2a2a2 !important; }
-.phone[data-lgt="dark"] .lg1 { color: #d0d0d0 !important; }   /* Logo 1: um pouco mais escuro no card branco e um pouco mais claro no card preto */   /* Logo 1: o logotipo normal, cinza claro, fora do oval, centralizado embaixo */   /* a cor acompanha a do contorno (cinza, laranja, verde), atualizada em JS */
+.phone[data-lgt="dark"] .lg1 { color: rgba(208, 208, 208, .62) !important; }   /* Logo 1: um pouco mais escuro no card branco e um pouco mais claro no card preto */   /* Logo 1: o logotipo normal, cinza claro, fora do oval, centralizado embaixo */   /* a cor acompanha a do contorno (cinza, laranja, verde), atualizada em JS */
 /* o logo aparece junto com a abertura do oval (câmera 1) e cresce junto com ele (transformação feita em JS), sem atraso */
 .phone:is([data-j="2"], [data-j="3"]):is([data-cam="1"], [data-cam="2"], [data-cam="3"], [data-cam="4"]):not([data-j="2"][data-fx="off"][data-cam="1"])[data-lgv] .lgo { opacity: 1; transition: opacity .12s 0s; }
 .lg1 svg { overflow: visible; }
@@ -693,6 +693,20 @@ button { font: inherit; color: inherit; }
 .phone[data-j="3"][data-theme="dark"][data-tone="dark"][data-logo="com"][data-press="1"] .hbtn { background-color: rgba(255, 255, 255, .16); color: #fff; }
 /* Fallback (não "sem termos"): o oval cinza nasce da bolinha do card, no mesmo ponto de onde as partículas saem, e cresce junto com elas (antes ele crescia do centro e o cinza só se juntava ao contorno depois) */
 .phone[data-j="2"]:not([data-lite="1"])[data-cam="0"]:not([data-mode="ok"]) .owrap { transform: translate(-139px, -222.5px) scale(.075, .08); }
+/* Button: botão preto "Verify with Selfie" + aviso de privacidade embaixo do banner (a lista abaixo desce junto) */
+.sbtn { left: 22px; top: 592px; width: 331px; height: 52px; border: 0; border-radius: 18px; background: #141414; color: #fff; display: flex; align-items: center; justify-content: center; gap: 10px; font: 600 16px/1 "Inter", system-ui, -apple-system, sans-serif; letter-spacing: -.005em; cursor: pointer; transition: transform .15s, background .15s; }
+.sbtn:active { transform: scale(.97); background: #2a2a2a; }
+.sbtn .sbf { display: block; flex: none; }
+.snote { left: 22px; top: 656px; width: 331px; text-align: center; font-size: 11.5px; line-height: 16px; color: #5a5a5a; }
+.snote b { color: #111; font-weight: 700; text-decoration: underline; text-underline-offset: 2px; }
+.sbfg * { transform-box: fill-box; transform-origin: center; }
+.sbfg .fx-c { animation: fxtrack 6s ease-in-out infinite; }
+.sbfg .fx-eye { animation: fxblink 4.2s infinite; }
+.sbfg .fx-eyes { animation: fxlook 6s ease-in-out infinite; }
+.sbfg .fx-smile { animation: fxsmile 6s ease-in-out infinite; }
+@media (prefers-reduced-motion: reduce) { .sbfg * { animation: none !important; } }
+.phone[data-btn="1"] :is(.ra, .sa, .row) { translate: 0 112px; }
+.phone[data-btn="1"] .ban :is(.k, .h) { translate: 0 30px; }   /* Button: sem o botão no banner, o texto fica centralizado na altura do banner */
 /* Logo 1: o logotipo só aparece depois que o card terminou de abrir (antes ele acompanharia o card crescendo); depois fica parado */
 .phone[data-lgv="o1"]:is([data-j="2"], [data-j="3"]):is([data-cam="1"], [data-cam="2"], [data-cam="3"], [data-cam="4"]) .lg1 { transition: opacity .3s .85s !important; }
 </style>
@@ -707,7 +721,7 @@ const T = {
   pt: {
     welcome: 'Bem-vinda de volta', hi: 'Olá, Sophia', bal: 'Saldo da conta', month: 'este mês', stmt: 'Extrato',
     pay: 'Pagamentos', bills: 'Pagar contas', xfer: 'Transferir', topup: 'Recarregar',
-    cc: 'CARTÃO DE CRÉDITO', h1: 'Verifique sua identidade e peça seu cartão', h2: '', cta: 'Verificar e solicitar',
+    cc: 'CARTÃO DE CRÉDITO', h1: 'Verifique sua identidade e peça seu cartão', h2: '', cta: 'Verificar e solicitar', sbtn: 'Verificar com Selfie', snote: 'Ao continuar, a Unico usará sua biometria facial para verificação, de acordo com a <b>Política de Privacidade</b>.',
     recent: 'Atividade recente', all: 'Ver tudo', r1: 'Recebido', r1s: 'Maria Souza · Hoje',
     r2: 'Supermercado Boa Vista', r2s: 'Mercado · Ontem', r3: 'Verde Música', r3s: 'Assinatura · 12 set',
     verify: 'Verificando identidade', look: 'Olhe para a câmera', ok: 'Verificado', closer: 'Chegue mais perto', great: 'Ótimo', hbtn: 'Verificar com um olhar', prep: 'Aguarde, preparando', consent: 'Ao continuar, você autoriza a Unico a capturar seus dados biométricos faciais para verificar você de acordo com nosso <a class="hlink" href="#">aviso de privacidade</a>.',
@@ -718,7 +732,7 @@ const T = {
   en: {
     welcome: 'Welcome back', hi: 'Hi, Sophia', bal: 'Account balance', month: 'this month', stmt: 'Statement',
     pay: 'Payments', bills: 'Pay bills', xfer: 'Transfer', topup: 'Top up',
-    cc: 'CREDIT CARD', h1: 'Verify your identity to request your card', h2: '', cta: 'Verify and request',
+    cc: 'CREDIT CARD', h1: 'Verify your identity to request your card', h2: '', cta: 'Verify and request', sbtn: 'Verify with Selfie', snote: 'By continuing, Unico will use your facial biometrics for verification, in accordance with the <b>Privacy Policy</b>.',
     recent: 'Recent activity', all: 'See all', r1: 'Received', r1s: 'Maria Souza · Today',
     r2: 'Boa Vista Supermarket', r2s: 'Groceries · Yesterday', r3: 'Verde Music', r3s: 'Subscription · Sep 12',
     verify: 'Verifying identity', look: 'Look at the camera', ok: 'Verified', closer: 'Come closer', great: 'Great', hbtn: 'Verify with a look', prep: 'Please wait, preparing', consent: 'By continuing, you authorize Unico to capture your facial biometrics to verify you in accordance with our <a class="hlink" href="#">privacy notice</a>.',
@@ -780,10 +794,11 @@ function phoneHTML(t, hum) {
     <div class="abs ban">
       <div class="abs k">${t.cc}</div>
       <div class="abs h">${t.h1}</div>
-      <button class="abs cta" type="button" data-role="cta">${t.cta}</button>
+      ${app.sel === '6' ? '' : `<button class="abs cta" type="button" data-role="cta">${t.cta}</button>`}
       <div class="abs mini"><span class="chip"></span><span class="num">•••• 4821</span></div>
       <div class="abs vbadge" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8V6a2 2 0 0 1 2-2h2M16 4h2a2 2 0 0 1 2 2v2M20 16v2a2 2 0 0 1-2 2h-2M8 20H6a2 2 0 0 1-2-2v-2"/><path d="M9 10v1.2M15 10v1.2M9.4 15c.7.7 1.6 1 2.6 1s1.9-.3 2.6-1"/></svg></div>
     </div>
+    ${app.sel === '6' ? `<button class="abs sbtn" type="button" data-role="cta"><svg class="sbf" width="28" height="28" viewBox="188 236 27.7 28.5" aria-hidden="true"><g class="sbfg" fill="currentColor"></g></svg><span>${t.sbtn}</span></button><div class="abs snote">${t.snote}</div>` : ''}
     <div class="abs ra">${t.recent}</div>
     <div class="abs sa">${t.all}</div>
     <div class="abs row" style="top:631px"><div class="abs ic">${I.pay}</div><div class="abs a">${t.r1}</div><div class="abs b">${t.r1s}</div><div class="abs v">$ ••••</div></div>
@@ -1092,6 +1107,7 @@ const U = {
       '2': { tab: 'Quiet Liveness com fallback', name: 'Quiet Liveness com fallback', lead: 'Depois do aviso para olhar a câmera, a ilha vira o visor da selfie. O aro muda de cor até o rosto ficar bem posicionado.' },
       '3': { tab: 'Human Token', name: 'Human Token', lead: 'Um card desce sobre a tela escurecida com o botão “Verificar com um olhar”. Ao tocar, ele estica e abre o oval da selfie. Termina em “Verificado”.' },
       '5': { tab: 'Human Token - Lite', name: 'Human Token - Lite', lead: 'O card desce direto, mostra um loading, abre o oval, faz a captura e termina no sucesso.' },
+      '6': { tab: 'Button', name: 'Button', lead: 'O card desce direto, mostra um loading, abre o oval, faz a captura e termina no sucesso.' },
       '4': { tab: 'Liveness', name: 'Liveness', lead: 'Um card desce sobre a tela escurecida com o botão “Verificar com um olhar”. Ao tocar, ele abre o oval da selfie e termina só com o ícone de sucesso animado.' }
     }
   },
@@ -1103,6 +1119,7 @@ const U = {
       '2': { tab: 'Quiet Liveness with fallback', name: 'Quiet Liveness with fallback', lead: 'After the prompt to look at the camera, the island becomes the selfie viewfinder. The ring changes color until the face is well positioned.' },
       '3': { tab: 'Human Token', name: 'Human Token', lead: 'A card drops over the dimmed screen with the “Verify with a look” button. On tap it stretches and opens the selfie oval. It ends on “Verified”.' },
       '5': { tab: 'Human Token - Lite', name: 'Human Token - Lite', lead: 'The card drops in directly, shows a loading state, opens the oval, captures and ends on success.' },
+      '6': { tab: 'Button', name: 'Button', lead: 'The card drops in directly, shows a loading state, opens the oval, captures and ends on success.' },
       '4': { tab: 'Liveness', name: 'Liveness', lead: 'A card drops over the dimmed screen with the “Verify with a look” button. On tap it opens the selfie oval and ends on the animated success icon only.' }
     }
   }
@@ -1131,6 +1148,11 @@ const JOURNEYS = {
   },
   '5': {
     hash: 'experiencia-5', hidden: true, tab: 'Human Token - Lite', name: 'Human Token - Lite',
+    lead: '',
+    options: []
+  },
+  '6': {   /* Button: exatamente a experiência "Sem termos" do Liveness (o card abre direto, sem botão), agora com item próprio no menu */
+    hash: 'experiencia-6', hidden: true, tab: 'Button', name: 'Button',   /* 1:1: a experiência Button só existe no 1:N */
     lead: '',
     options: []
   }
@@ -1212,7 +1234,7 @@ function paint() {
   phone.dataset.screen = s.screen;
   phone.dataset.dim = app.opts.dim === 'off' ? 0 : s.dim;
   phone.dataset.island = s.island; phone.dataset.ball = s.ball; phone.dataset.mode = s.mode;
-  phone.dataset.cam = s.cam; phone.dataset.err = s.err; phone.dataset.txt = s.txt; phone.dataset.logo = (app.j === '1' || (app.j === '2' && s.island !== 'exp' && s.mode !== 'ok')) ? 'nof' : app.opts.logo;   /* 1:1: a aplicação do cliente (logo e cor) só aparece na tela do oval do fallback e na Liveness; o Quiet Liveness sem fallback e a pílula do fallback antes do oval abrir ficam Unico default */ phone.dataset.lgv = lgBase(app.opts.lgv); phone.dataset.j = app.j; phone.dataset.open = s.open || 0; phone.dataset.fx = app.j === '3' ? app.opts.hfx : app.opts.fx;   /* Human Token: com partículas (padrão) ou com as fileiras de bolinhas */ phone.dataset.theme = app.j === '3' ? app.opts.th : 'light'; phone.dataset.qth = app.j === '1' || app.j === '2' ? app.opts.qth : 'light'; phone.dataset.tone = app.j === '3' ? app.opts.hth : 'dark'; phone.dataset.foot = (app.lite ? app.opts.logo !== 'com' : ((app.j === '3' || app.j === '2') && app.opts.logo === 'nof')) ? 'off' : 'on';   /* Sem termos: Unico default = Logo 3 no oval (sem rodapé); White Label = logo do cliente no rodapé */ phone.dataset.press = s.press || 0; phone.dataset.lite = app.lite ? 1 : 0; phone.dataset.idle = app.idx === 0 ? 1 : 0;
+  phone.dataset.btn = app.sel === '6' ? '1' : '0'; phone.dataset.cam = s.cam; phone.dataset.err = s.err; phone.dataset.txt = s.txt; phone.dataset.logo = (app.j === '1' || (app.j === '2' && s.island !== 'exp' && s.mode !== 'ok')) ? 'nof' : app.opts.logo;   /* 1:1: a aplicação do cliente (logo e cor) só aparece na tela do oval do fallback e na Liveness; o Quiet Liveness sem fallback e a pílula do fallback antes do oval abrir ficam Unico default */ phone.dataset.lgv = lgBase(app.opts.lgv); phone.dataset.j = app.j; phone.dataset.open = s.open || 0; phone.dataset.fx = app.j === '3' ? app.opts.hfx : app.opts.fx;   /* Human Token: com partículas (padrão) ou com as fileiras de bolinhas */ phone.dataset.theme = app.j === '3' ? app.opts.th : 'light'; phone.dataset.qth = app.j === '1' || app.j === '2' ? app.opts.qth : 'light'; phone.dataset.tone = app.j === '3' ? app.opts.hth : 'dark'; phone.dataset.foot = (app.lite ? app.opts.logo !== 'com' : ((app.j === '3' || app.j === '2') && app.opts.logo === 'nof')) ? 'off' : 'on';   /* Sem termos: Unico default = Logo 3 no oval (sem rodapé); White Label = logo do cliente no rodapé */ phone.dataset.press = s.press || 0; phone.dataset.lite = app.lite ? 1 : 0; phone.dataset.idle = app.idx === 0 ? 1 : 0;
   l4Sync(+s.cam); lg1Gap(+s.cam);
   const island = phone.querySelector('.island');
   if (s.shake && island.animate) island.animate([{ translate: '0 0' }, { translate: '10px 0', offset: .2 }, { translate: '-10px 0', offset: .45 }, { translate: '6px 0', offset: .7 }, { translate: '0 0' }], { duration: 600, easing: 'ease' });
@@ -1848,6 +1870,15 @@ function renderPhone() {
     const eyes = document.createElementNS(NS, 'g'); eyes.setAttribute('class', 'fx-eyes');
     hf.insertBefore(eyes, ps[1]); [1, 2].forEach(i => { ps[i].classList.add('fx-eye'); eyes.appendChild(ps[i]); });
  phone.querySelector('.hnu').innerHTML = phone.querySelector('.icn').innerHTML; }
+  const sbg = phone.querySelector('.sbfg');   /* Button: a carinha do botão se mexe igual à das outras experiências */
+  if (sbg && phone.querySelector('.icf')) {
+    sbg.innerHTML = phone.querySelector('.icf').innerHTML;
+    const ps = sbg.querySelectorAll('path');
+    [4, 5, 6, 7].forEach(i => ps[i].classList.add('fx-c'));
+    ps[3].classList.add('fx-smile');
+    const eyes = document.createElementNS(NS, 'g'); eyes.setAttribute('class', 'fx-eyes');
+    sbg.insertBefore(eyes, ps[1]); [1, 2].forEach(i => { ps[i].classList.add('fx-eye'); eyes.appendChild(ps[i]); });
+  }
   phone.querySelectorAll('.hlink').forEach(a => a.addEventListener('click', e => e.preventDefault()));
   const hb = phone.querySelector('[data-role="hbtn"]');
   if (hb) {
@@ -1884,7 +1915,7 @@ function renderPanel() {
     ${opts ? `<div class="sec"><h3>Fluxo</h3>${opts}</div>` : ''}`;   /* sem título "Logo": as variantes (Unico default / White Label) ficam logo abaixo do Light/Dark */
   panel.querySelectorAll('.menu [data-j]').forEach(b => b.addEventListener('click', () => {
     const h = JOURNEYS[b.dataset.j].hash;
-    if (b.dataset.j === '4' || b.dataset.j === '5') { if (b.dataset.j === '4') { app.opts.hth = 'light'; app.opts.hfx = 'on'; app.opts.lgv = 'o1'; } else { app.opts.qth = 'light'; app.opts.fx = 'on'; app.opts.logo = DEFAULT_LOGO; app.opts.lgv = 'o1'; } if (location.hash === '#' + h) { refresh(false); return; } }   /* clicar no Human Token sempre volta para Dark + UX with particles */
+    if (b.dataset.j === '4' || b.dataset.j === '5' || b.dataset.j === '6') { if (b.dataset.j === '4') { app.opts.hth = 'light'; app.opts.hfx = 'on'; app.opts.lgv = 'o1'; } else { app.opts.qth = 'light'; app.opts.fx = 'on'; app.opts.logo = DEFAULT_LOGO; app.opts.lgv = 'o1'; } if (location.hash === '#' + h) { refresh(false); return; } }   /* clicar no Human Token sempre volta para Dark + UX with particles */
     location.hash = h;
   }));
   const pl = panel.querySelector('#play');   /* play ao lado do título selecionado, no canto direito */
@@ -1921,9 +1952,9 @@ function fromHash() {
   const h = location.hash.replace('#', '');
   const j = Object.keys(JOURNEYS).find(k => JOURNEYS[k].hash === h && (!JOURNEYS[k].hidden || k === '2' || k === '5')) || '1';   /* o fallback (2) não tem item no menu: é um toggle dentro do Quiet Liveness */
   if (j !== app.sel || !app.steps.length) {
-    if (j !== app.sel && !((j === '1' || j === '2') && (app.sel === '1' || app.sel === '2')) && !((j === '4' || j === '5') && (app.sel === '4' || app.sel === '5'))) { app.opts.logo = DEFAULT_LOGO; if (j === '4') { app.opts.hth = 'light'; app.opts.hfx = 'on'; } if (j === '5') { app.opts.qth = 'light'; app.opts.fx = 'on'; app.opts.logo = DEFAULT_LOGO; app.opts.lgv = 'o1'; } }   /* A Liveness sempre abre no Light e com partículas; o Lite sempre abre no Light e sem partículas */
+    if (j !== app.sel && !((j === '1' || j === '2') && (app.sel === '1' || app.sel === '2')) && !((j === '4' || j === '5') && (app.sel === '4' || app.sel === '5'))) { app.opts.logo = DEFAULT_LOGO; if (j === '4') { app.opts.hth = 'light'; app.opts.hfx = 'on'; } if (j === '5' || j === '6') { app.opts.qth = 'light'; app.opts.fx = 'on'; app.opts.logo = DEFAULT_LOGO; app.opts.lgv = 'o1'; } }   /* A Liveness sempre abre no Light e com partículas; o Lite sempre abre no Light e sem partículas */
     if (j === '2' && app.sel !== '2') app.opts.lgv = 'o1';   /* o padrão dos logos é sempre a versão 2 (Logo 2) */
-    app.sel = j; app.j = j === '4' ? '3' : j === '5' ? '2' : j; app.lite = j === '5';   /* a Experiência 4 é a Experiência 3 na versão dark */
+    app.sel = j; app.j = j === '4' ? '3' : j === '5' || j === '6' ? '2' : j; app.lite = j === '5' || j === '6';   /* a Experiência 4 é a Experiência 3 na versão dark */
     app.opts.th = j === '4' ? 'dark' : 'light';
     refresh();
   }
