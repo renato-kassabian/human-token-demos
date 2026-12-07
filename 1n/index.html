@@ -277,7 +277,8 @@ button { font: inherit; color: inherit; }
 .lgo { position: absolute; z-index: 3; display: none; opacity: 0; pointer-events: none; color: #fff; left: 50%; transition: opacity .3s; }
 .lgo svg { display: block; width: 100%; height: auto; fill: currentColor; }
 /* Logo 1: texto em arco por fora do oval (embaixo), em cinza; ocupa a área do card (331 x 530) para usar as mesmas coordenadas do oval */
-.lg1 { left: 50%; width: 84px; margin-left: -42px; top: 492px; color: #b9b9b9 !important; }   /* Logo 1: o logotipo normal, cinza claro, fora do oval, centralizado embaixo */   /* a cor acompanha a do contorno (cinza, laranja, verde), atualizada em JS */
+.lg1 { left: 50%; width: 84px; margin-left: -42px; top: 492px; color: #a2a2a2 !important; }
+.phone[data-lgt="dark"] .lg1 { color: #d0d0d0 !important; }   /* Logo 1: um pouco mais escuro no card branco e um pouco mais claro no card preto */   /* Logo 1: o logotipo normal, cinza claro, fora do oval, centralizado embaixo */   /* a cor acompanha a do contorno (cinza, laranja, verde), atualizada em JS */
 /* o logo aparece junto com a abertura do oval (câmera 1) e cresce junto com ele (transformação feita em JS), sem atraso */
 .phone:is([data-j="2"], [data-j="3"]):is([data-cam="1"], [data-cam="2"], [data-cam="3"], [data-cam="4"]):not([data-j="2"][data-fx="off"][data-cam="1"])[data-lgv] .lgo { opacity: 1; transition: opacity .12s 0s; }
 .lg1 svg { overflow: visible; }
@@ -899,6 +900,7 @@ function lg1Gap(cam) {
   }
 }
 function lg1Tick(d) {
+  const lgt = (app.j === '3' ? app.opts.hth : app.opts.qth) === 'dark' ? 'dark' : 'light'; if (phone.dataset.lgt !== lgt) phone.dataset.lgt = lgt;   /* tema do card (claro/escuro) para a cor do Logo 1 */
   const lv = lgBase(app.opts.lgv), sw = lv === 'o9' ? '5.4' : '4.4';   /* Logo 4: o traço do oval fica um pouco mais grosso */
   if (fovLine && fovLine.getAttribute('stroke-width') !== sw) fovLine.setAttribute('stroke-width', sw);
   if (cloud && cloud.sol && cloud.sol.getAttribute('stroke-width') !== sw) cloud.sol.setAttribute('stroke-width', sw);
