@@ -542,10 +542,10 @@ button { font: inherit; color: inherit; }
 .phone[data-j="3"][data-theme="dark"] .hx { background: #3a3a3c; }
 .phone[data-j="3"][data-theme="dark"] .hx svg { stroke: #fff; }
 /* botão no estilo "Discover yours" do site Human Token: vidro translúcido, borda clara e luz que segue o cursor no hover */
-.phone[data-j="3"][data-theme="dark"] .hbtn { position: absolute; isolation: isolate; border-radius: 999px; border: 1px solid rgba(255, 255, 255, .3); background: rgba(255, 255, 255, .08); backdrop-filter: blur(4px); color: rgba(255, 255, 255, .85); letter-spacing: .02em; transition: transform .12s, box-shadow .4s, border-color .4s, background-color .4s, color .4s; }
+.phone[data-j="3"][data-theme="dark"] .hbtn { position: absolute; isolation: isolate; border-radius: 999px; border: 1px solid rgba(255, 255, 255, .31); background: rgba(255, 255, 255, .092); backdrop-filter: blur(4px); color: rgba(255, 255, 255, .86); letter-spacing: .02em; transition: transform .12s, box-shadow .4s, border-color .4s, background-color .4s, color .4s; }
 .phone[data-j="3"][data-theme="dark"] .hbtn::before { content: ""; position: absolute; inset: 0; z-index: -1; border-radius: inherit; background: radial-gradient(circle 74px at var(--mx, 50%) var(--my, 50%), rgba(255, 247, 232, .5), rgba(205, 222, 255, .22) 48%, transparent 74%); opacity: 0; transition: opacity .4s; pointer-events: none; }
 .phone[data-j="3"][data-theme="dark"] .hbtn::after { content: ""; position: absolute; inset: -2px; padding: 2px; border-radius: inherit; background: radial-gradient(circle 150px at var(--mx, 50%) var(--my, 50%), #ffdcb2 0%, #fff0d6 18%, #b6d7ff 42%, #b2bdff 70%, rgba(178, 189, 255, 0) 100%); -webkit-mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0); mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0); opacity: 0; transition: opacity .4s; pointer-events: none; }
-.phone[data-j="3"][data-theme="dark"] .hbtn:hover { border-color: rgba(255, 255, 255, .34); background-color: rgba(255, 255, 255, .11); color: #fff; box-shadow: 0 0 18px rgba(255, 246, 228, .3), 0 0 48px rgba(190, 208, 255, .19), inset 0 0 14px rgba(255, 255, 255, .11); }
+.phone[data-j="3"][data-theme="dark"] .hbtn:hover { border-color: rgba(255, 255, 255, .37); background-color: rgba(255, 255, 255, .125); color: #fff; box-shadow: 0 0 18px rgba(255, 246, 228, .3), 0 0 48px rgba(190, 208, 255, .19), inset 0 0 14px rgba(255, 255, 255, .11); }
 .phone[data-j="3"][data-theme="dark"] .hbtn:hover::before, .phone[data-j="3"][data-theme="dark"] .hbtn:hover::after { opacity: 1; }
 /* efeito de entrada do site: o brilho aparece e uma luz varre o botão da esquerda para a direita quando ele surge */
 @property --mx { syntax: "<length-percentage>"; inherits: true; initial-value: 50%; }
@@ -556,7 +556,7 @@ button { font: inherit; color: inherit; }
 .phone[data-j="3"][data-theme="dark"][data-mode="intro"][data-island="pill"][data-open="1"][data-fx="on"] .hbtn { --id: 1.35s; }
 .phone[data-j="3"][data-theme="dark"][data-mode="intro"][data-island="pill"][data-open="1"] .hbtn { animation: discoverGlow 2s ease-in-out var(--id, .75s) 1 backwards; }
 .phone[data-j="3"][data-theme="dark"][data-mode="intro"][data-island="pill"][data-open="1"] .hbtn::before, .phone[data-j="3"][data-theme="dark"][data-mode="intro"][data-island="pill"][data-open="1"] .hbtn::after { animation: discoverSweep 2s ease-in-out var(--id, .75s) 1 backwards; }
-.phone[data-j="3"][data-theme="dark"][data-press="1"] .hbtn { background-color: rgba(255, 255, 255, .16); color: #fff; }
+.phone[data-j="3"][data-theme="dark"][data-press="1"] .hbtn { background-color: rgba(255, 255, 255, .175); color: #fff; }
 .phone[data-j="3"][data-theme="dark"][data-logo="com"] .hbtn { background-color: #0b9a5b; color: #fff; }
 .phone[data-j="3"][data-theme="dark"][data-logo="com"] .hbtn:hover { background-color: #12b06a; }
 .phone[data-j="3"][data-theme="dark"][data-logo="com"][data-press="1"] .hbtn { background-color: #087a48; }
@@ -694,9 +694,9 @@ button { font: inherit; color: inherit; }
 .phone[data-j="3"][data-theme="dark"][data-tone="light"][data-logo="com"] .hbtn { background: rgba(0, 0, 0, .02); background-color: rgba(0, 0, 0, .02); color: rgba(0, 0, 0, .8); border-color: rgba(0, 0, 0, .4); }
 .phone[data-j="3"][data-theme="dark"][data-tone="light"][data-logo="com"] .hbtn:hover { border-color: rgba(0, 0, 0, .65); background-color: rgba(0, 0, 0, .045); color: #000; }
 .phone[data-j="3"][data-theme="dark"][data-tone="light"][data-logo="com"][data-press="1"] .hbtn { background-color: rgba(0, 0, 0, .09); color: #000; }
-.phone[data-j="3"][data-theme="dark"][data-tone="dark"][data-logo="com"] .hbtn { background-color: rgba(255, 255, 255, .08); color: rgba(255, 255, 255, .85); border-color: rgba(255, 255, 255, .3); }
-.phone[data-j="3"][data-theme="dark"][data-tone="dark"][data-logo="com"] .hbtn:hover { border-color: rgba(255, 255, 255, .34); background-color: rgba(255, 255, 255, .11); color: #fff; }
-.phone[data-j="3"][data-theme="dark"][data-tone="dark"][data-logo="com"][data-press="1"] .hbtn { background-color: rgba(255, 255, 255, .16); color: #fff; }
+.phone[data-j="3"][data-theme="dark"][data-tone="dark"][data-logo="com"] .hbtn { background-color: rgba(255, 255, 255, .092); color: rgba(255, 255, 255, .86); border-color: rgba(255, 255, 255, .31); }
+.phone[data-j="3"][data-theme="dark"][data-tone="dark"][data-logo="com"] .hbtn:hover { border-color: rgba(255, 255, 255, .37); background-color: rgba(255, 255, 255, .125); color: #fff; }
+.phone[data-j="3"][data-theme="dark"][data-tone="dark"][data-logo="com"][data-press="1"] .hbtn { background-color: rgba(255, 255, 255, .175); color: #fff; }
 /* Fallback (não "sem termos"): o oval cinza nasce da bolinha do card, no mesmo ponto de onde as partículas saem, e cresce junto com elas (antes ele crescia do centro e o cinza só se juntava ao contorno depois) */
 .phone[data-j="2"]:not([data-lite="1"])[data-cam="0"]:not([data-mode="ok"]) .owrap { transform: translate(-139px, -222.5px) scale(.075, .08); }
 /* Button: botão preto "Verify with Selfie" + aviso de privacidade embaixo do banner (a lista abaixo desce junto) */
@@ -779,6 +779,8 @@ button { font: inherit; color: inherit; }
 .phone[data-full="1"][data-j="3"]:is([data-cam="3"], [data-cam="4"]) .bub { transform: translateX(-50%) scale(.7); }
 /* logo nítido: cor sólida + transparência no svg (sem somar alfa nas sobreposições) e um leve contorno para os traços finos do "Token" não sumirem em tamanho pequeno */
 .phone[data-full="1"][data-j="3"] .lg1 { width: 46px; left: 48px; margin-left: 0; top: 465px; color: #8e8e8e !important; }   /* 1:1: logo da Unico (no lugar do Human Token), na mesma altura */
+.phone[data-logo="nof"] .lg1 { left: 50% !important; margin-left: -26.5px !important; }   /* 1:1: no "Unico default" o logo da Unico fica centralizado (no White Label fica à esquerda) */
+.phone[data-logo="nof"][data-full="1"][data-j="3"] .lg1 { margin-left: -23px !important; }
 .phone[data-full="1"][data-j="3"]:is([data-cam="1"], [data-cam="2"], [data-cam="3"], [data-cam="4"]) .foot { left: 48px; right: 48px; }   /* o "nu" do cliente alinhado com a borda direita do oval, sem encostar na lateral da tela */
 @keyframes fzNuIn { from { opacity: 0; } }
 .phone[data-full="1"][data-j="3"][data-logo="com"]:is([data-cam="1"], [data-cam="2"], [data-cam="3"], [data-cam="4"]) .foot .cl { animation: fzNuIn .3s .85s backwards; }   /* Fullscreen: o "nu" do rodapé só aparece quando o card termina de abrir (junto com o logo da Unico), já no lugar final, em vez de subir na diagonal durante a abertura */
@@ -1277,7 +1279,7 @@ const JOURNEYS = {
     options: []
   },
   '6': {   /* Button: exatamente a experiência "Sem termos" do Liveness (o card abre direto, sem botão), agora com item próprio no menu */
-    hash: 'experiencia-6', hidden: true, tab: 'Button', name: 'Button',   /* 1:1: a experiência Button só existe no 1:N */
+    hash: 'experiencia-6', tab: 'Button', name: 'Button',
     lead: '',
     options: []
   },
