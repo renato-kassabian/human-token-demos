@@ -277,7 +277,8 @@ button { font: inherit; color: inherit; }
 .lgo { position: absolute; z-index: 3; display: none; opacity: 0; pointer-events: none; color: #fff; left: 50%; transition: opacity .3s; }
 .lgo svg { display: block; width: 100%; height: auto; fill: currentColor; }
 /* Logo 1: texto em arco por fora do oval (embaixo), em cinza; ocupa a área do card (331 x 530) para usar as mesmas coordenadas do oval */
-.lg1 { left: 50%; width: 53px; margin-left: -26.5px; top: 492px; color: #a2a2a2 !important; }   /* 1:1: logo da Unico centralizado no rodapé */
+.lg1 { left: 21px; width: 53px; margin-left: 0; top: 492px; color: #a2a2a2 !important; }   /* 1:1: o logo da Unico sempre à esquerda do rodapé (o do cliente fica à direita) */
+.phone[data-j="3"][data-theme="dark"] .lg1, .phone[data-j="2"][data-qth="dark"] .lg1 { left: 27px; }
 .phone[data-lgt="dark"] .lg1 { color: rgba(208, 208, 208, .62) !important; }   /* Logo 1: um pouco mais escuro no card branco e um pouco mais claro no card preto */   /* Logo 1: o logotipo normal, cinza claro, fora do oval, centralizado embaixo */   /* a cor acompanha a do contorno (cinza, laranja, verde), atualizada em JS */
 /* o logo aparece junto com a abertura do oval (câmera 1) e cresce junto com ele (transformação feita em JS), sem atraso */
 .phone:is([data-j="2"], [data-j="3"]):is([data-cam="1"], [data-cam="2"], [data-cam="3"], [data-cam="4"]):not([data-j="2"][data-fx="off"][data-cam="1"])[data-lgv] .lgo { opacity: 1; transition: opacity .12s 0s; }
@@ -763,7 +764,7 @@ button { font: inherit; color: inherit; }
 .phone[data-full="1"][data-j="3"][data-island="exp"] .island { transition: height .75s cubic-bezier(.3, 1, .4, 1), scale .75s cubic-bezier(.3, 1, .4, 1), top .75s cubic-bezier(.3, 1, .4, 1), border-radius .5s ease, background-color .5s ease, opacity .25s ease !important; }
 /* 1ª tela: o ícone fica no meio da página; o botão e o texto ficam colados embaixo (acima da barra do navegador) */
 .phone[data-full="1"][data-j="3"][data-island="pill"] .island { top: 96px !important; scale: 1 !important; transform-origin: 50% 0 !important; height: 666px !important; border-radius: 0 !important; background: transparent !important; box-shadow: none !important; }
-.phone[data-full="1"][data-j="3"][data-island="pill"] .hsv { top: 0 !important; translate: 0 186px; }
+.phone[data-full="1"][data-j="3"][data-island="pill"] .hsv { top: 0 !important; translate: 0 178px; }
 .phone[data-full="1"][data-j="3"][data-island="pill"] .hbtn { left: 2px !important; width: 327px !important; top: 536px !important; }
 .phone[data-full="1"][data-j="3"][data-island="pill"] .hnote { left: 6px !important; width: 319px !important; top: 602px !important; }
 .phone[data-full="1"][data-j="3"][data-island="exp"][data-mode="ok"] .island { top: 96px !important; scale: 1.306 !important; transform-origin: 50% 0 !important; height: 510px !important; border-radius: 0 !important; background: transparent !important; box-shadow: none !important; }
@@ -777,7 +778,7 @@ button { font: inherit; color: inherit; }
 .phone[data-full="1"][data-j="3"][data-theme="dark"] .bub { top: 124px; transform: translateX(-50%) scale(.63); }
 .phone[data-full="1"][data-j="3"]:is([data-cam="3"], [data-cam="4"]) .bub { transform: translateX(-50%) scale(.7); }
 /* logo nítido: cor sólida + transparência no svg (sem somar alfa nas sobreposições) e um leve contorno para os traços finos do "Token" não sumirem em tamanho pequeno */
-.phone[data-full="1"][data-j="3"] .lg1 { width: 46px; margin-left: -23px; top: 465px; color: #8e8e8e !important; }   /* 1:1: logo da Unico (no lugar do Human Token), na mesma altura */
+.phone[data-full="1"][data-j="3"] .lg1 { width: 46px; left: 48px; margin-left: 0; top: 465px; color: #8e8e8e !important; }   /* 1:1: logo da Unico (no lugar do Human Token), na mesma altura */
 .phone[data-full="1"][data-j="3"]:is([data-cam="1"], [data-cam="2"], [data-cam="3"], [data-cam="4"]) .foot { left: 48px; right: 48px; }   /* o "nu" do cliente alinhado com a borda direita do oval, sem encostar na lateral da tela */
 @keyframes fzNuIn { from { opacity: 0; } }
 .phone[data-full="1"][data-j="3"][data-logo="com"]:is([data-cam="1"], [data-cam="2"], [data-cam="3"], [data-cam="4"]) .foot .cl { animation: fzNuIn .3s .85s backwards; }   /* Fullscreen: o "nu" do rodapé só aparece quando o card termina de abrir (junto com o logo da Unico), já no lugar final, em vez de subir na diagonal durante a abertura */
@@ -812,7 +813,7 @@ button { font: inherit; color: inherit; }
 .phone[data-full="1"][data-j="3"][data-island="exp"] :is(.hcore, .hface) { translate: 0 146px; }
 /* Logo 2: a bolinha e as partículas se fecham indo para o centro (a bola continua visível até o fim do fechamento; o JS a encolhe) */
 .phone[data-full="1"][data-j="3"][data-lgv="o9"][data-mode="cam"] :is(.hcore, .hface, .hnu) { opacity: 1; transition: translate .75s cubic-bezier(.3, 1, .4, 1); }
-.phone[data-full="1"][data-j="3"][data-island="pill"] .hsv { scale: 1.2; transform-origin: 165.5px 103px; }
+.phone[data-full="1"][data-j="3"][data-island="pill"] .hsv { scale: 1.25; transform-origin: 165.5px 103px; }
 .phone[data-full="1"][data-j="3"][data-tone="light"] .ring2 { box-shadow: inset 0 0 0 3px #fff; }
 .phone[data-full="1"][data-j="3"] .oval { background: transparent !important; transition: none !important; }
 /* Logo 1: o logotipo só aparece depois que o card terminou de abrir (antes ele acompanharia o card crescendo); depois fica parado */
@@ -2122,6 +2123,4 @@ window.addEventListener('hashchange', fromHash);
 window.addEventListener('resize', fit);
 fromHash();
 </script>
-
-
 </body></html>
