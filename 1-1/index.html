@@ -408,6 +408,11 @@ button { font: inherit; color: inherit; }
 .foot svg { display: block; flex: none; }
 .foot .ul { display: block; line-height: 0; }
 .foot .cl { display: none; }
+/* Quiet Liveness · White Label: o logo do Nubank um pouco menor (pílula e rodapé do card), 26 → 22 px */
+.phone:is([data-j="1"], [data-j="2"])[data-logo="com"] .plogo { width: 22px; height: 12.2px; margin-top: -6.1px; }
+.phone[data-j="2"][data-logo="com"] .foot .cl { width: 22px; height: 12.2px; }
+/* Dark: o logo do Nubank (pílula e rodapé) fica branco */
+.phone:is([data-j="1"], [data-j="2"])[data-qth="dark"] :is(.plogo, .foot .cl), .phone[data-j="3"][data-theme="dark"] :is(.plogo, .foot .cl) { fill: #fff; }
 .phone[data-logo="com"] .foot .ul, .phone[data-logo="esq"] .foot .ul { display: none; }
 .phone[data-logo="com"] .foot .cl, .phone[data-logo="esq"] .foot .cl { display: block; }
 .phone[data-logo="esq"] .foot { flex-direction: row-reverse; }
@@ -1222,8 +1227,8 @@ const U = {
       '3': { tab: 'Human Token', name: 'Human Token', lead: 'Um card desce sobre a tela escurecida com o botão “Verificar com um olhar”. Ao tocar, ele estica e abre o oval da selfie. Termina em “Verificado”.' },
       '5': { tab: 'Human Token - Lite', name: 'Human Token - Lite', lead: 'O card desce direto, mostra um loading, abre o oval, faz a captura e termina no sucesso.' },
       '6': { tab: 'Button', name: 'Button', lead: 'O card desce direto, mostra um loading, abre o oval, faz a captura e termina no sucesso.' },
-      '7': { tab: 'Link', name: 'Link', lead: 'O banner abre uma nova janela do navegador; a experiência com termos ocupa a tela inteira (Light ou Dark).' },
-      '4': { tab: 'Liveness', name: 'Liveness', lead: 'Um card desce sobre a tela escurecida com o botão “Verificar com um olhar”. Ao tocar, ele abre o oval da selfie e termina só com o ícone de sucesso animado.' }
+      '7': { tab: 'Fullscreen', name: 'Fullscreen', lead: 'O banner abre uma nova janela do navegador; a experiência com termos ocupa a tela inteira (Light ou Dark).' },
+      '4': { tab: 'Widget', name: 'Widget', lead: 'Um card desce sobre a tela escurecida com o botão “Verificar com um olhar”. Ao tocar, ele abre o oval da selfie e termina só com o ícone de sucesso animado.' }
     }
   },
   en: {
@@ -1235,8 +1240,8 @@ const U = {
       '3': { tab: 'Human Token', name: 'Human Token', lead: 'A card drops over the dimmed screen with the “Verify with a look” button. On tap it stretches and opens the selfie oval. It ends on “Verified”.' },
       '5': { tab: 'Human Token - Lite', name: 'Human Token - Lite', lead: 'The card drops in directly, shows a loading state, opens the oval, captures and ends on success.' },
       '6': { tab: 'Button', name: 'Button', lead: 'The card drops in directly, shows a loading state, opens the oval, captures and ends on success.' },
-      '7': { tab: 'Link', name: 'Link', lead: 'The banner opens a new browser window; the with-terms experience takes the full screen (Light or Dark).' },
-      '4': { tab: 'Liveness', name: 'Liveness', lead: 'A card drops over the dimmed screen with the “Verify with a look” button. On tap it opens the selfie oval and ends on the animated success icon only.' }
+      '7': { tab: 'Fullscreen', name: 'Fullscreen', lead: 'The banner opens a new browser window; the with-terms experience takes the full screen (Light or Dark).' },
+      '4': { tab: 'Widget', name: 'Widget', lead: 'A card drops over the dimmed screen with the “Verify with a look” button. On tap it opens the selfie oval and ends on the animated success icon only.' }
     }
   }
 };
@@ -1258,7 +1263,7 @@ const JOURNEYS = {
     options: []
   },
   '4': {
-    hash: 'experiencia-4', tab: 'Liveness', name: 'Liveness',
+    hash: 'experiencia-4', tab: 'Widget', name: 'Widget',
     lead: '',
     options: []
   },
@@ -1273,7 +1278,7 @@ const JOURNEYS = {
     options: []
   },
   '7': {   /* Direct Access: clicar no banner abre outra janela do navegador (animação de troca de aba) com a experiência "With terms" em tela cheia */
-    hash: 'experiencia-7', hidden: true, tab: 'Link', name: 'Link',   /* 1:1: a experiência Link só existe no 1:N */
+    hash: 'experiencia-7', hidden: true, tab: 'Fullscreen', name: 'Fullscreen',   /* 1:1: a experiência Fullscreen só existe no 1:N */
     lead: '',
     options: []
   }
@@ -2049,7 +2054,7 @@ function renderPanel() {
   const opts = J.options.map(k => seg(k, OPTIONS[k].label, OPTIONS[k].values, app.opts[k], OPTIONS[k].help)).join('');
   const steps = app.labeled.map((si, n) => `<li><button type="button" data-step="${si}"><span class="n">${n + 1}</span><span>${app.steps[si].label}</span></button></li>`).join('');
   const cur = app.sel === '2' ? '1' : app.sel === '5' ? '4' : app.sel;   /* com fallback continua no item Quiet Liveness */
-  const menu = Object.keys(JOURNEYS).filter(k => !JOURNEYS[k].hidden).map((k, n) => `<button type="button" data-j="${k}" aria-current="${k === cur ? 'page' : 'false'}"><span class="n">${n + 1}</span><span class="tx"><span class="t">${u.j[k].tab}</span></span>${k === cur ? '<span class="mplay" id="play" role="button" tabindex="0" aria-label="Play flow" title="Play flow"><svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><path d="M3.5 1.6v10.8c0 .5.5.8.9.5l8.3-5.4c.4-.2.4-.8 0-1L4.4 1.1c-.4-.3-.9 0-.9.5z" fill="currentColor"/></svg></span>' : ''}</button>`).join('');
+  const menu = Object.keys(JOURNEYS).sort((x, y) => (x === '7' ? 5.5 : +x) - (y === '7' ? 5.5 : +y)).filter(k => !JOURNEYS[k].hidden).map((k, n) => `<button type="button" data-j="${k}" aria-current="${k === cur ? 'page' : 'false'}"><span class="n">${n + 1}</span><span class="tx"><span class="t">${u.j[k].tab}</span></span>${k === cur ? '<span class="mplay" id="play" role="button" tabindex="0" aria-label="Play flow" title="Play flow"><svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><path d="M3.5 1.6v10.8c0 .5.5.8.9.5l8.3-5.4c.4-.2.4-.8 0-1L4.4 1.1c-.4-.3-.9 0-.9.5z" fill="currentColor"/></svg></span>' : ''}</button>`).join('');
   panel.innerHTML = `
     <h2 class="ptitle">Human Token 1:1</h2>
     <nav class="menu" aria-label="${u.menuLabel}">${menu}</nav>
@@ -2115,4 +2120,6 @@ window.addEventListener('hashchange', fromHash);
 window.addEventListener('resize', fit);
 fromHash();
 </script>
+
+
 </body></html>
