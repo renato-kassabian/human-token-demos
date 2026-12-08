@@ -541,10 +541,10 @@ button { font: inherit; color: inherit; }
 .phone[data-j="3"][data-theme="dark"] .hx { background: #3a3a3c; }
 .phone[data-j="3"][data-theme="dark"] .hx svg { stroke: #fff; }
 /* botão no estilo "Discover yours" do site Human Token: vidro translúcido, borda clara e luz que segue o cursor no hover */
-.phone[data-j="3"][data-theme="dark"] .hbtn { position: absolute; isolation: isolate; border-radius: 999px; border: 1px solid rgba(255, 255, 255, .3); background: rgba(255, 255, 255, .08); backdrop-filter: blur(4px); color: rgba(255, 255, 255, .85); letter-spacing: .02em; transition: transform .12s, box-shadow .4s, border-color .4s, background-color .4s, color .4s; }
+.phone[data-j="3"][data-theme="dark"] .hbtn { position: absolute; isolation: isolate; border-radius: 999px; border: 1px solid rgba(255, 255, 255, .31); background: rgba(255, 255, 255, .092); backdrop-filter: blur(4px); color: rgba(255, 255, 255, .86); letter-spacing: .02em; transition: transform .12s, box-shadow .4s, border-color .4s, background-color .4s, color .4s; }
 .phone[data-j="3"][data-theme="dark"] .hbtn::before { content: ""; position: absolute; inset: 0; z-index: -1; border-radius: inherit; background: radial-gradient(circle 74px at var(--mx, 50%) var(--my, 50%), rgba(255, 247, 232, .5), rgba(205, 222, 255, .22) 48%, transparent 74%); opacity: 0; transition: opacity .4s; pointer-events: none; }
 .phone[data-j="3"][data-theme="dark"] .hbtn::after { content: ""; position: absolute; inset: -2px; padding: 2px; border-radius: inherit; background: radial-gradient(circle 150px at var(--mx, 50%) var(--my, 50%), #ffdcb2 0%, #fff0d6 18%, #b6d7ff 42%, #b2bdff 70%, rgba(178, 189, 255, 0) 100%); -webkit-mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0); mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0); opacity: 0; transition: opacity .4s; pointer-events: none; }
-.phone[data-j="3"][data-theme="dark"] .hbtn:hover { border-color: rgba(255, 255, 255, .34); background-color: rgba(255, 255, 255, .11); color: #fff; box-shadow: 0 0 18px rgba(255, 246, 228, .3), 0 0 48px rgba(190, 208, 255, .19), inset 0 0 14px rgba(255, 255, 255, .11); }
+.phone[data-j="3"][data-theme="dark"] .hbtn:hover { border-color: rgba(255, 255, 255, .37); background-color: rgba(255, 255, 255, .125); color: #fff; box-shadow: 0 0 18px rgba(255, 246, 228, .3), 0 0 48px rgba(190, 208, 255, .19), inset 0 0 14px rgba(255, 255, 255, .11); }
 .phone[data-j="3"][data-theme="dark"] .hbtn:hover::before, .phone[data-j="3"][data-theme="dark"] .hbtn:hover::after { opacity: 1; }
 /* efeito de entrada do site: o brilho aparece e uma luz varre o botão da esquerda para a direita quando ele surge */
 @property --mx { syntax: "<length-percentage>"; inherits: true; initial-value: 50%; }
@@ -555,7 +555,7 @@ button { font: inherit; color: inherit; }
 .phone[data-j="3"][data-theme="dark"][data-mode="intro"][data-island="pill"][data-open="1"][data-fx="on"] .hbtn { --id: 1.35s; }
 .phone[data-j="3"][data-theme="dark"][data-mode="intro"][data-island="pill"][data-open="1"] .hbtn { animation: discoverGlow 2s ease-in-out var(--id, .75s) 1 backwards; }
 .phone[data-j="3"][data-theme="dark"][data-mode="intro"][data-island="pill"][data-open="1"] .hbtn::before, .phone[data-j="3"][data-theme="dark"][data-mode="intro"][data-island="pill"][data-open="1"] .hbtn::after { animation: discoverSweep 2s ease-in-out var(--id, .75s) 1 backwards; }
-.phone[data-j="3"][data-theme="dark"][data-press="1"] .hbtn { background-color: rgba(255, 255, 255, .16); color: #fff; }
+.phone[data-j="3"][data-theme="dark"][data-press="1"] .hbtn { background-color: rgba(255, 255, 255, .175); color: #fff; }
 .phone[data-j="3"][data-theme="dark"][data-logo="com"] .hbtn { background-color: #820ad1; color: #fff; }
 .phone[data-j="3"][data-theme="dark"][data-logo="com"] .hbtn:hover { background-color: #8f1ae0; }
 .phone[data-j="3"][data-theme="dark"][data-logo="com"][data-press="1"] .hbtn { background-color: #6a08ab; }
@@ -693,9 +693,9 @@ button { font: inherit; color: inherit; }
 .phone[data-j="3"][data-theme="dark"][data-tone="light"][data-logo="com"] .hbtn { background: rgba(0, 0, 0, .02); background-color: rgba(0, 0, 0, .02); color: rgba(0, 0, 0, .8); border-color: rgba(0, 0, 0, .4); }
 .phone[data-j="3"][data-theme="dark"][data-tone="light"][data-logo="com"] .hbtn:hover { border-color: rgba(0, 0, 0, .65); background-color: rgba(0, 0, 0, .045); color: #000; }
 .phone[data-j="3"][data-theme="dark"][data-tone="light"][data-logo="com"][data-press="1"] .hbtn { background-color: rgba(0, 0, 0, .09); color: #000; }
-.phone[data-j="3"][data-theme="dark"][data-tone="dark"][data-logo="com"] .hbtn { background-color: rgba(255, 255, 255, .08); color: rgba(255, 255, 255, .85); border-color: rgba(255, 255, 255, .3); }
-.phone[data-j="3"][data-theme="dark"][data-tone="dark"][data-logo="com"] .hbtn:hover { border-color: rgba(255, 255, 255, .34); background-color: rgba(255, 255, 255, .11); color: #fff; }
-.phone[data-j="3"][data-theme="dark"][data-tone="dark"][data-logo="com"][data-press="1"] .hbtn { background-color: rgba(255, 255, 255, .16); color: #fff; }
+.phone[data-j="3"][data-theme="dark"][data-tone="dark"][data-logo="com"] .hbtn { background-color: rgba(255, 255, 255, .092); color: rgba(255, 255, 255, .86); border-color: rgba(255, 255, 255, .31); }
+.phone[data-j="3"][data-theme="dark"][data-tone="dark"][data-logo="com"] .hbtn:hover { border-color: rgba(255, 255, 255, .37); background-color: rgba(255, 255, 255, .125); color: #fff; }
+.phone[data-j="3"][data-theme="dark"][data-tone="dark"][data-logo="com"][data-press="1"] .hbtn { background-color: rgba(255, 255, 255, .175); color: #fff; }
 /* Fallback (não "sem termos"): o oval cinza nasce da bolinha do card, no mesmo ponto de onde as partículas saem, e cresce junto com elas (antes ele crescia do centro e o cinza só se juntava ao contorno depois) */
 .phone[data-j="2"]:not([data-lite="1"])[data-cam="0"]:not([data-mode="ok"]) .owrap { transform: translate(-139px, -222.5px) scale(.075, .08); }
 /* Button: botão preto "Verify with Selfie" + aviso de privacidade embaixo do banner (a lista abaixo desce junto) */
@@ -2044,7 +2044,6 @@ function seg(name, label, values, current, help, vertical) {
 function renderPanel() {
   const J = JOURNEYS[app.sel];
   const u = U[app.lang], jt = u.j[app.sel];
-  const lgvSeg = seg('lgv', u.variation, [['o1', 'Logo 1'], ['o9', 'Logo 2']], app.opts.lgv, '', true);   /* Logo da Human Token no oval */
   const opts = J.options.map(k => seg(k, OPTIONS[k].label, OPTIONS[k].values, app.opts[k], OPTIONS[k].help)).join('');
   const steps = app.labeled.map((si, n) => `<li><button type="button" data-step="${si}"><span class="n">${n + 1}</span><span>${app.steps[si].label}</span></button></li>`).join('');
   const cur = app.sel === '2' ? '1' : app.sel === '5' ? '4' : app.sel;   /* com fallback continua no item Quiet Liveness */
@@ -2054,8 +2053,8 @@ function renderPanel() {
     <nav class="menu" aria-label="${u.menuLabel}">${menu}</nav>
     ${app.sel === '1' || app.sel === '2' ? `<div class="sec"><h3>${u.fbTitle}</h3>${seg('fb', u.variation, [['off', u.fbOff], ['on', u.fbOn]], app.sel === '2' ? 'on' : 'off', '', true)}</div>` : ''}
     ${app.sel === '4' || app.sel === '5' ? `<div class="sec"><h3>${u.termsTitle}</h3>${seg('terms', u.variation, [['on', u.termsOn], ['off', u.termsOff]], app.sel === '5' ? 'off' : 'on', '', true)}</div>` : ''}
-    ${app.j === '3' ? `<div class="sec"><h3>${u.themeTitle}</h3>${seg('hth', u.variation, [['light', u.themeLight], ['dark', u.themeDark]], app.opts.hth, '', true)}${lgvSeg}</div>` : ''}
-    ${app.j === '1' || app.j === '2' ? `<div class="sec"><h3>${u.themeTitle}</h3>${seg('qth', u.variation, [['light', u.themeLight], ['dark', u.themeDark]], app.opts.qth, '', true)}${app.j === '2' ? lgvSeg : ''}</div>` : ''}
+    ${app.j === '3' ? `<div class="sec"><h3>${u.themeTitle}</h3>${seg('hth', u.variation, [['light', u.themeLight], ['dark', u.themeDark]], app.opts.hth, '', true)}</div>` : ''}
+    ${app.j === '1' || app.j === '2' ? `<div class="sec"><h3>${u.themeTitle}</h3>${seg('qth', u.variation, [['light', u.themeLight], ['dark', u.themeDark]], app.opts.qth, '', true)}</div>` : ''}
     ${opts ? `<div class="sec"><h3>Fluxo</h3>${opts}</div>` : ''}`;   /* sem título "Logo": as variantes (Unico default / White Label) ficam logo abaixo do Light/Dark */
   panel.querySelectorAll('.menu [data-j]').forEach(b => b.addEventListener('click', () => {
     const h = JOURNEYS[b.dataset.j].hash;
@@ -2076,6 +2075,7 @@ function renderPanel() {
   }));
 }
 function refresh() {
+  app.opts.lgv = 'o1';   /* 1:N: sem variação de logos, sempre o Logo 1 */
   if (/^o[123]$/.test(app.opts.logo)) app.opts.logo = DEFAULT_LOGO;
   if (!app.lite && app.opts.logo === 'sem') app.opts.logo = DEFAULT_LOGO;   /* o Quiet Liveness não tem a opção "Unico logo" */
   clearTimeout(app.timer); app.idx = 0; app.playing = false;
