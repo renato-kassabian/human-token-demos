@@ -3,7 +3,6 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500&display=swap">
 <style>
 /* Layout: barra com abas (uma por jornada), depois painel de variações à esquerda e o celular no centro, sobre fundo cinza. */
 :root {
@@ -722,10 +721,7 @@ button { font: inherit; color: inherit; }
 .fz-top { position: absolute; left: 0; right: 0; top: 50px; height: 46px; display: flex; align-items: center; justify-content: center; }
 .fz-url { position: relative; width: 351px; height: 38px; border-radius: 12px; background: var(--fzbar); display: flex; align-items: center; justify-content: center; gap: 6px; font: 500 15px/1 "Inter", system-ui, -apple-system, sans-serif; overflow: hidden; }
 .fz-prog { position: absolute; left: 0; bottom: 0; height: 2.5px; width: 0; background: #0a84ff; opacity: 0; }
-.fz-brand { position: absolute; left: 0; right: 0; top: 136px; text-align: center; opacity: 0; pointer-events: none; transition: opacity .15s ease; color: #0c2a1c; font: 500 22px/1 "Geist", "Inter", system-ui, -apple-system, sans-serif; letter-spacing: -.02em; }   /* Fullscreen: texto "Verificação de identidade" no lugar do logo da primeira tela */
-.phone[data-full="1"][data-tone="dark"] .fz-brand { color: #f2f6f4; }
-.phone[data-full="1"][data-fz="page"][data-island="pill"] .fz-brand { opacity: 1; transition: opacity .4s ease .25s; }
-.fz-load { position: absolute; inset: 0; display: none; align-items: center; justify-content: center; }
+.phone[data-full="1"][data-tone="dark"] .phone[data-full="1"][data-fz="page"][data-island="pill"] .fz-load { position: absolute; inset: 0; display: none; align-items: center; justify-content: center; }
 .fz-spin { width: 26px; height: 26px; border-radius: 50%; border: 2.5px solid rgba(128, 128, 128, .25); border-top-color: rgba(128, 128, 128, .85); animation: fzSpin .8s linear infinite; }
 @keyframes fzSpin { to { transform: rotate(360deg); } }
 .fz-top, .fz-bot { opacity: 0; transition: opacity .4s ease; }
@@ -767,7 +763,7 @@ button { font: inherit; color: inherit; }
 .phone[data-full="1"][data-j="3"][data-island="exp"] .island { transition: height .75s cubic-bezier(.3, 1, .4, 1), scale .75s cubic-bezier(.3, 1, .4, 1), top .75s cubic-bezier(.3, 1, .4, 1), border-radius .5s ease, background-color .5s ease, opacity .25s ease !important; }
 /* 1ª tela: o ícone fica no meio da página; o botão e o texto ficam colados embaixo (acima da barra do navegador) */
 .phone[data-full="1"][data-j="3"][data-island="pill"] .island { top: 96px !important; scale: 1 !important; transform-origin: 50% 0 !important; height: 666px !important; border-radius: 0 !important; background: transparent !important; box-shadow: none !important; }
-.phone[data-full="1"][data-j="3"][data-island="pill"] .hsv { top: 0 !important; translate: 0 186px; }
+.phone[data-full="1"][data-j="3"][data-island="pill"] .hsv { top: 0 !important; translate: 0 178px; }
 .phone[data-full="1"][data-j="3"][data-island="pill"] .hbtn { left: 2px !important; width: 327px !important; top: 536px !important; }
 .phone[data-full="1"][data-j="3"][data-island="pill"] .hnote { left: 6px !important; width: 319px !important; top: 602px !important; }
 .phone[data-full="1"][data-j="3"][data-island="pill"]:not([data-foot="off"]) :is(.hbtn, .hnote) { translate: 0 -34px; }
@@ -808,7 +804,7 @@ button { font: inherit; color: inherit; }
 .phone[data-full="1"][data-j="3"][data-island="exp"] :is(.hcore, .hface) { translate: 0 146px; }
 /* Logo 2: a bolinha e as partículas se fecham indo para o centro (a bola continua visível até o fim do fechamento; o JS a encolhe) */
 .phone[data-full="1"][data-j="3"][data-lgv="o9"][data-mode="cam"] :is(.hcore, .hface, .hnu) { opacity: 1; transition: translate .75s cubic-bezier(.3, 1, .4, 1); }
-.phone[data-full="1"][data-j="3"][data-island="pill"] .hsv { scale: 1.2; transform-origin: 165.5px 103px; }
+.phone[data-full="1"][data-j="3"][data-island="pill"] .hsv { scale: 1.25; transform-origin: 165.5px 103px; }
 .phone[data-full="1"][data-j="3"][data-tone="light"] .ring2 { box-shadow: inset 0 0 0 3px #fff; }
 .phone[data-full="1"][data-j="3"] .oval { background: transparent !important; transition: none !important; }
 /* Logo 1: o logotipo só aparece depois que o card terminou de abrir (antes ele acompanharia o card crescendo); depois fica parado */
@@ -829,7 +825,7 @@ const T = {
     recent: 'Atividade recente', all: 'Ver tudo', r1: 'Recebido', r1s: 'Maria Souza · Hoje',
     r2: 'Supermercado Boa Vista', r2s: 'Mercado · Ontem', r3: 'Verde Música', r3s: 'Assinatura · 12 set',
     verify: 'Verificando identidade', look: 'Olhe para a câmera', ok: 'Verificado', closer: 'Chegue mais perto', great: 'Ótimo', hbtn: 'Verificar com um olhar', prep: 'Aguarde, preparando', consent: 'Ao continuar, você autoriza a Unico a capturar seus dados biométricos faciais para verificar você de acordo com nosso <a class="hlink" href="#">aviso de privacidade</a>.',
-    safe: 'Privacidade', fzId: 'Verificação de identidade', doneT: 'Cartão solicitado', doneS: 'Seu cartão verde está a caminho.<br>Avisaremos assim que ele for enviado.',
+    safe: 'Privacidade', doneT: 'Cartão solicitado', doneS: 'Seu cartão verde está a caminho.<br>Avisaremos assim que ele for enviado.',
     eta: 'Entrega estimada: 24 set', track: 'Acompanhar cartão', back: 'Voltar ao início', close: 'Fechar',
     st: { tabopen: 'Abre no navegador', fzload: 'Carregando a página', tabback: 'Volta ao app', home: 'Início', card: 'Card aparece', island: 'Ilha aparece', verify: 'Verificando identidade', look: 'Olhe para a câmera', shake: 'Ilha treme', camera: 'Câmera expandida', closer: 'Chegue mais perto', great: 'Ótimo', ok: 'Verificado', requesting: 'Solicitando cartão', done: 'Cartão solicitado' }
   },
@@ -840,7 +836,7 @@ const T = {
     recent: 'Recent activity', all: 'See all', r1: 'Received', r1s: 'Maria Souza · Today',
     r2: 'Boa Vista Supermarket', r2s: 'Groceries · Yesterday', r3: 'Verde Music', r3s: 'Subscription · Sep 12',
     verify: 'Verifying identity', look: 'Look at the camera', ok: 'Verified', closer: 'Come closer', great: 'Great', hbtn: 'Verify with a look', prep: 'Please wait, preparing', consent: 'By continuing, you authorize Unico to capture your facial biometrics to verify you in accordance with our <a class="hlink" href="#">privacy notice</a>.',
-    safe: 'Privacy', fzId: 'Identity verification', doneT: 'Card requested', doneS: 'Your verde card is on the way.<br>We’ll let you know as soon as it ships.',
+    safe: 'Privacy', doneT: 'Card requested', doneS: 'Your verde card is on the way.<br>We’ll let you know as soon as it ships.',
     eta: 'Estimated delivery: Sep 24', track: 'Track my card', back: 'Back to home', close: 'Close',
     st: { tabopen: 'Opens in the browser', fzload: 'Loading the page', tabback: 'Back to the app', home: 'Home', card: 'Card appears', island: 'Island appears', verify: 'Verifying identity', look: 'Look at the camera', shake: 'Island shakes', camera: 'Expanded camera', closer: 'Come closer', great: 'Great', ok: 'Verified', requesting: 'Requesting card', done: 'Card requested' }
   }
@@ -920,7 +916,6 @@ function phoneHTML(t, hum) {
   <div class="fz-card" aria-hidden="true">
     <div class="fz-lbl">human-token.unico.io</div>
     <div class="fz-top"><div class="fz-url"><svg width="11" height="13" viewBox="0 0 9 12" fill="currentColor" aria-hidden="true"><path d="M4.5 0A2.8 2.8 0 0 0 1.7 2.8V4.5H1.2C.5 4.5 0 5 0 5.7v4.6C0 11 .5 11.5 1.2 11.5h6.6c.7 0 1.2-.5 1.2-1.2V5.7c0-.7-.5-1.2-1.2-1.2h-.5V2.8A2.8 2.8 0 0 0 4.5 0zm0 1.3c.8 0 1.5.7 1.5 1.5v1.7H3V2.8c0-.8.7-1.5 1.5-1.5z"/></svg><span>human-token.unico.io</span><i class="fz-prog"></i></div></div>
-    <div class="fz-brand">${t.fzId}</div>
     <div class="fz-load"><i class="fz-spin"></i></div>
     <div class="fz-bot"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12H4M10 6l-6 6 6 6"/></svg><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="opacity:.35"><path d="M4 12h16M14 6l6 6-6 6"/></svg><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 15V4M8 8l4-4 4 4M6 11H5a1 1 0 0 0-1 1v7a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-7a1 1 0 0 0-1-1h-1"/></svg><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"><rect x="4" y="7" width="13" height="13" rx="2.5"/><path d="M8 4h10a2 2 0 0 1 2 2v10" stroke-linecap="round"/></svg><svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><circle cx="5" cy="12" r="1.7"/><circle cx="12" cy="12" r="1.7"/><circle cx="19" cy="12" r="1.7"/></svg></div>
   </div>
