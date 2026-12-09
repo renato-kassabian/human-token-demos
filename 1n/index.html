@@ -711,7 +711,18 @@ button { font: inherit; color: inherit; }
 .sbfg .fx-smile { animation: fxsmile 6s ease-in-out infinite; }
 @media (prefers-reduced-motion: reduce) { .sbfg * { animation: none !important; } }
 .phone[data-btn="1"] :is(.ra, .sa, .row) { translate: 0 112px; }
-.phone[data-btn="1"] .ban :is(.k, .h) { translate: 0 30px; }   /* Button: sem o botão no banner, o texto fica centralizado na altura do banner */
+.phone[data-btn="1"] .ban :is(.k, .h) { translate: 0 30px; }
+/* Button: a tela de baixo vira uma tela de login (o usuário foi deslogado e entra de novo com este botão) */
+.phone[data-btn="1"] .home > :not(.sbtn):not(.snote):not(.lgn) { display: none; }
+.lgn-mark { left: 151px; top: 150px; width: 72px; height: 72px; border-radius: 22px; background: var(--mint); display: grid; place-items: center; }
+.lgn-t { left: 24px; right: 24px; top: 248px; text-align: center; font-size: 24px; font-weight: 700; letter-spacing: -.01em; color: var(--ink); }
+.lgn-s { left: 47px; right: 47px; top: 289px; text-align: center; font-size: 14px; line-height: 20px; color: var(--sub); }
+.lgn-u { left: 22px; top: 368px; width: 331px; height: 68px; border-radius: 18px; background: #fff; box-shadow: 0 1px 2px rgba(10, 40, 25, .06), 0 6px 18px rgba(10, 40, 25, .05); }
+.lgn-h { left: 22px; width: 331px; top: 552px; text-align: center; font-size: 15px; line-height: 20px; font-weight: 600; letter-spacing: -.005em; color: var(--ink); }
+.lgn-u .av { left: 12px; top: 12px; width: 44px; height: 44px; border-radius: 50%; background: var(--mint); color: #0b7a49; font-weight: 700; font-size: 15px; display: grid; place-items: center; }
+.lgn-u .w { left: 68px; top: 15px; font-size: 12px; color: var(--sub); }
+.lgn-u .n { left: 68px; top: 31px; font-size: 17px; font-weight: 700; letter-spacing: -.01em; color: var(--ink); }
+.phone[data-btn="1"] :is(.big, .eta, .track) { display: none; }   /* Button: sem o botão no banner, o texto fica centralizado na altura do banner */
 /* Direct Access (sessão 7): o banner abre outra janela do navegador (troca de aba) e a experiência "With terms" ocupa a tela inteira.
    Animação de abertura/volta da aba reproduzida do protótipo Direct Access. */
 .phone[data-full="1"] { --fzbg: #f0f0f0; --fzfg: #3a3a3c; --fzbar: rgba(120, 120, 128, .16); }
@@ -821,7 +832,7 @@ const T = {
   pt: {
     welcome: 'Bem-vinda de volta', hi: 'Olá, Sophia', bal: 'Saldo da conta', month: 'este mês', stmt: 'Extrato',
     pay: 'Pagamentos', bills: 'Pagar contas', xfer: 'Transferir', topup: 'Recarregar',
-    cc: 'CARTÃO DE CRÉDITO', h1: 'Verifique sua identidade e peça seu cartão', h2: '', cta: 'Verificar e solicitar', fzopen: 'Abrindo human-token.unico.io no navegador', fzback: 'Voltando ao seu app', sbtn: 'Verificar com um olhar', snote: 'Ao continuar, a Unico usará sua biometria facial para verificação, de acordo com a <b>Política de Privacidade</b>.',
+    cc: 'CARTÃO DE CRÉDITO', h1: 'Verifique sua identidade e peça seu cartão', h2: '', cta: 'Verificar e solicitar', fzopen: 'Abrindo human-token.unico.io no navegador', fzback: 'Voltando ao seu app', sbtn: 'Verificar com um olhar', lgT: 'Você foi desconectado', lgS: 'Por segurança, sua sessão foi encerrada. Entre de novo para continuar.', lgW: 'Bem-vinda de volta', lgN: 'Sophia M.', lgH: 'Faça o Sign in de um jeito mais simples', doneT6: 'Login realizado', doneS6: 'Bem-vinda de volta, Sophia.', snote: 'Ao continuar, a Unico usará sua biometria facial para verificação, de acordo com a <b>Política de Privacidade</b>.',
     recent: 'Atividade recente', all: 'Ver tudo', r1: 'Recebido', r1s: 'Maria Souza · Hoje',
     r2: 'Supermercado Boa Vista', r2s: 'Mercado · Ontem', r3: 'Verde Música', r3s: 'Assinatura · 12 set',
     verify: 'Verificando identidade', look: 'Olhe para a câmera', ok: 'Verificado', closer: 'Chegue mais perto', great: 'Ótimo', hbtn: 'Verificar com um olhar', prep: 'Aguarde, preparando', consent: 'Ao continuar, você autoriza a Unico a capturar seus dados biométricos faciais para verificar você de acordo com nosso <a class="hlink" href="#">aviso de privacidade</a>.',
@@ -832,7 +843,7 @@ const T = {
   en: {
     welcome: 'Welcome back', hi: 'Hi, Sophia', bal: 'Account balance', month: 'this month', stmt: 'Statement',
     pay: 'Payments', bills: 'Pay bills', xfer: 'Transfer', topup: 'Top up',
-    cc: 'CREDIT CARD', h1: 'Verify your identity to request your card', h2: '', cta: 'Verify and request', fzopen: 'Opening human-token.unico.io in the browser', fzback: 'Back to Your App', sbtn: 'Verify with a look', snote: 'By continuing, Unico will use your facial biometrics for verification, in accordance with the <b>Privacy Policy</b>.',
+    cc: 'CREDIT CARD', h1: 'Verify your identity to request your card', h2: '', cta: 'Verify and request', fzopen: 'Opening human-token.unico.io in the browser', fzback: 'Back to Your App', sbtn: 'Verify with a look', lgT: 'You’ve been signed out', lgS: 'For your security, your session ended. Sign in again to continue.', lgW: 'Welcome back', lgN: 'Sophia M.', lgH: 'A simpler way to sign in', doneT6: 'Signed in', doneS6: 'Welcome back, Sophia.', snote: 'By continuing, Unico will use your facial biometrics for verification, in accordance with the <b>Privacy Policy</b>.',
     recent: 'Recent activity', all: 'See all', r1: 'Received', r1s: 'Maria Souza · Today',
     r2: 'Boa Vista Supermarket', r2s: 'Groceries · Yesterday', r3: 'Verde Music', r3s: 'Subscription · Sep 12',
     verify: 'Verifying identity', look: 'Look at the camera', ok: 'Verified', closer: 'Come closer', great: 'Great', hbtn: 'Verify with a look', prep: 'Please wait, preparing', consent: 'By continuing, you authorize Unico to capture your facial biometrics to verify you in accordance with our <a class="hlink" href="#">privacy notice</a>.',
@@ -898,6 +909,7 @@ function phoneHTML(t, hum) {
       <div class="abs mini"><span class="chip"></span><span class="num">•••• 4821</span></div>
       <div class="abs vbadge" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8V6a2 2 0 0 1 2-2h2M16 4h2a2 2 0 0 1 2 2v2M20 16v2a2 2 0 0 1-2 2h-2M8 20H6a2 2 0 0 1-2-2v-2"/><path d="M9 10v1.2M15 10v1.2M9.4 15c.7.7 1.6 1 2.6 1s1.9-.3 2.6-1"/></svg></div>
     </div>
+    ${app.sel === '6' ? `<div class="abs lgn lgn-mark"><svg width="44" height="44" viewBox="0 0 28 28" aria-hidden="true"><g transform="translate(14 14) scale(1.7) translate(-13.8 -15.2)"><defs><mask id="gbLeafLg" maskUnits="userSpaceOnUse" x="0" y="0" width="28" height="28"><rect width="28" height="28" fill="#fff"/><path d="M8.2 21c1.6-3.8 3.6-6.2 6.6-8.3" fill="none" stroke="#000" stroke-width="1.5" stroke-linecap="round"/></mask></defs><path mask="url(#gbLeafLg)" d="M8 19.5c0-5.6 3.9-9.6 11.5-10-.2 7.2-3.5 10.6-8.4 10.8-.9 0-1.8-.1-2.5-.3" fill="#0b9a5b"/></g></svg></div><div class="abs lgn lgn-t">${t.lgT}</div><div class="abs lgn lgn-s">${t.lgS}</div><div class="abs lgn lgn-h">${t.lgH}</div><div class="abs lgn lgn-u"><div class="abs av">SM</div><div class="abs w">${t.lgW}</div><div class="abs n">${t.lgN}</div></div>` : ''}
     ${app.sel === '6' ? `<button class="abs sbtn" type="button" data-role="cta"><svg class="sbf" width="28" height="28" viewBox="188 236 27.7 28.5" aria-hidden="true"><g class="sbfg" fill="currentColor"></g></svg><span>${t.sbtn}</span></button><div class="abs snote">${t.snote}</div>` : ''}
     <div class="abs ra">${t.recent}</div>
     <div class="abs sa">${t.all}</div>
@@ -951,8 +963,8 @@ function phoneHTML(t, hum) {
   <div class="scr scr-done">
     <button class="abs close" type="button" aria-label="${t.close}" data-role="close">${I.x}</button>
     <div class="abs halo"><i>${I.checkBig}</i></div>
-    <div class="abs d-t">${t.doneT}</div>
-    <div class="abs d-s">${t.doneS}</div>
+    <div class="abs d-t">${app.sel === '6' ? t.doneT6 : t.doneT}</div>
+    <div class="abs d-s">${app.sel === '6' ? t.doneS6 : t.doneS}</div>
     <div class="abs big"><span class="chip"></span><span class="num">•••• •••• •••• <b>4821</b></span><span class="nm">verde</span></div>
     <div class="abs eta">${I.truck}<span>${t.eta}</span></div>
     <button class="abs track" type="button">${t.track}</button>
@@ -1291,7 +1303,7 @@ const $ = id => document.getElementById(id);
 const phone = $('phone'), frame = $('frame'), panel = $('panel'), stage = $('stage');
 
 function buildSteps() {
-  const L = T[app.lang].st;
+  const L = app.sel === '6' ? { ...T[app.lang].st, requesting: app.lang === 'pt' ? 'Entrando' : 'Signing in', done: app.lang === 'pt' ? 'Login realizado' : 'Signed in' } : T[app.lang].st;
   const o = app.opts;
   /* Tempos medidos no vídeo quiet-liveness (clique em 2,2 s). */
   const hum = app.j === '3';
