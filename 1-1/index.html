@@ -699,7 +699,7 @@ button { font: inherit; color: inherit; }
 .phone[data-j="3"][data-theme="dark"][data-tone="dark"][data-logo="com"][data-press="1"] .hbtn { background-color: rgba(255, 255, 255, .175); color: #fff; }
 /* Fallback (não "sem termos"): o oval cinza nasce da bolinha do card, no mesmo ponto de onde as partículas saem, e cresce junto com elas (antes ele crescia do centro e o cinza só se juntava ao contorno depois) */
 .phone[data-j="2"]:not([data-lite="1"])[data-cam="0"]:not([data-mode="ok"]) .owrap { transform: translate(-139px, -222.5px) scale(.075, .08); }
-/* Button: botão preto "Verify with Selfie" + aviso de privacidade embaixo do banner (a lista abaixo desce junto) */
+/* Button: botão preto "Verify with a look" + aviso de privacidade embaixo do banner (a lista abaixo desce junto) */
 .sbtn { left: 22px; top: 592px; width: 331px; height: 52px; border: 0; border-radius: 18px; background: #141414; color: #fff; display: flex; align-items: center; justify-content: center; gap: 10px; font: 600 16px/1 "Inter", system-ui, -apple-system, sans-serif; letter-spacing: -.005em; cursor: pointer; transition: transform .15s, background .15s; }
 .sbtn:active { transform: scale(.97); background: #2a2a2a; }
 .sbtn .sbf { display: block; flex: none; }
@@ -832,7 +832,7 @@ const T = {
   pt: {
     welcome: 'Bem-vinda de volta', hi: 'Olá, Sophia', bal: 'Saldo da conta', month: 'este mês', stmt: 'Extrato',
     pay: 'Pagamentos', bills: 'Pagar contas', xfer: 'Transferir', topup: 'Recarregar',
-    cc: 'CARTÃO DE CRÉDITO', h1: 'Verifique sua identidade e peça seu cartão', h2: '', cta: 'Verificar e solicitar', fzopen: 'Abrindo human-token.unico.io no navegador', fzback: 'Voltando ao seu app', sbtn: 'Verificar com Selfie', snote: 'Ao continuar, a Unico usará sua biometria facial para verificação, de acordo com a <b>Política de Privacidade</b>.',
+    cc: 'CARTÃO DE CRÉDITO', h1: 'Verifique sua identidade e peça seu cartão', h2: '', cta: 'Verificar e solicitar', fzopen: 'Abrindo human-token.unico.io no navegador', fzback: 'Voltando ao seu app', sbtn: 'Verificar com um olhar', snote: 'Ao continuar, a Unico usará sua biometria facial para verificação, de acordo com a <b>Política de Privacidade</b>.',
     recent: 'Atividade recente', all: 'Ver tudo', r1: 'Recebido', r1s: 'Maria Souza · Hoje',
     r2: 'Supermercado Boa Vista', r2s: 'Mercado · Ontem', r3: 'Verde Música', r3s: 'Assinatura · 12 set',
     verify: 'Verificando identidade', look: 'Olhe para a câmera', ok: 'Verificado', closer: 'Chegue mais perto', great: 'Ótimo', hbtn: 'Verificar com um olhar', prep: 'Aguarde, preparando', consent: 'Ao continuar, você autoriza a Unico a capturar seus dados biométricos faciais para verificar você de acordo com nosso <a class="hlink" href="#">aviso de privacidade</a>.',
@@ -843,7 +843,7 @@ const T = {
   en: {
     welcome: 'Welcome back', hi: 'Hi, Sophia', bal: 'Account balance', month: 'this month', stmt: 'Statement',
     pay: 'Payments', bills: 'Pay bills', xfer: 'Transfer', topup: 'Top up',
-    cc: 'CREDIT CARD', h1: 'Verify your identity to request your card', h2: '', cta: 'Verify and request', fzopen: 'Opening human-token.unico.io in the browser', fzback: 'Back to Your App', sbtn: 'Verify with Selfie', snote: 'By continuing, Unico will use your facial biometrics for verification, in accordance with the <b>Privacy Policy</b>.',
+    cc: 'CREDIT CARD', h1: 'Verify your identity to request your card', h2: '', cta: 'Verify and request', fzopen: 'Opening human-token.unico.io in the browser', fzback: 'Back to Your App', sbtn: 'Verify with a look', snote: 'By continuing, Unico will use your facial biometrics for verification, in accordance with the <b>Privacy Policy</b>.',
     recent: 'Recent activity', all: 'See all', r1: 'Received', r1s: 'Maria Souza · Today',
     r2: 'Boa Vista Supermarket', r2s: 'Groceries · Yesterday', r3: 'Verde Music', r3s: 'Subscription · Sep 12',
     verify: 'Verifying identity', look: 'Look at the camera', ok: 'Verified', closer: 'Come closer', great: 'Great', hbtn: 'Verify with a look', prep: 'Please wait, preparing', consent: 'By continuing, you authorize Unico to capture your facial biometrics to verify you in accordance with our <a class="hlink" href="#">privacy notice</a>.',
