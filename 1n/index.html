@@ -1425,7 +1425,7 @@ const OPTIONS = {
 
 /* Logo padrão desta versão (sem chaveamento Unico default / White Label): 'nof' */
 const DEFAULT_LOGO = 'nof';
-const app = { j: '1', sel: '1', lite: false, full: false, lang: 'en', opts: { dim: 'on', shake: 'on', frame: 'two', speed: '1', logo: DEFAULT_LOGO, lgv: 'o1', fx: 'on', th: 'light', qth: 'light', hth: 'light', hfx: 'on', engine: 'oz' }, idx: 0, timer: null, playing: false, steps: [], states: [], labeled: [] };
+const app = { j: '1', sel: '1', lite: false, full: false, lang: 'en', opts: { dim: 'on', shake: 'on', frame: 'two', speed: '1', logo: DEFAULT_LOGO, lgv: 'o1', fx: 'on', th: 'light', qth: 'light', hth: 'light', hfx: 'on', engine: 'oz', fzTerms: 'on' }, idx: 0, timer: null, playing: false, steps: [], states: [], labeled: [] };
 const $ = id => document.getElementById(id);
 const phone = $('phone'), frame = $('frame'), panel = $('panel'), stage = $('stage');
 
@@ -1437,12 +1437,13 @@ function buildSteps() {
   const ipSteps = () => { st.push({ label: FP ? 'Aproxime-se' : 'Move closer', dur: 2600, s: { ip: 3 } }, { dur: 1900, s: { ip: 4 } }, { label: FP ? 'Aro verde se expande' : 'Green ring expands', dur: 1000, s: { ip: 5 } }, { label: FP ? 'Escaneamento concluído' : 'Scan complete', dur: 1500, s: { ip: 6 } }, { label: FP ? 'Avaliando a prova de vida' : 'Evaluating liveness', dur: 2300, s: { ip: 7 } }); };
   /* Tempos medidos no vídeo quiet-liveness (clique em 2,2 s). */
   const hum = app.j === '3';
+  const NT = app.full && o.fzTerms === 'off';   /* Fullscreen sem termos: a página carrega e o oval abre direto, sem a tela de consentimento nem o botão */
   const st = hum ? [
     { label: L.home, dur: 0, s: { screen: 'home', dim: 0, island: 'off', ball: 0, txt: 0, mode: 'intro', cam: 0, err: 0, press: 0, open: 0, fz: 'home' } },
     ...(app.full ? [{ label: L.tabopen, dur: 1500, s: { fz: 'tabopen' } }, { label: L.fzload, dur: 1700, s: { fz: 'load' } }] : [{ dur: 650, s: { dim: 1 } }]),
-    ...(app.full ? [{ label: L.card, dur: 0, s: { fz: 'page', island: 'pill', open: 1 } }] : app.opts.th === 'dark' ? [{ label: L.card, dur: 0, s: { island: 'pill', open: 1 } }] : [{ label: L.card, dur: 130, s: { island: 'pill', open: 0 } }, { dur: 0, s: { open: 1 } }]),
-    { dur: app.full && lgBase(app.opts.lgv) === 'o9' ? 380 : 260, s: { press: 1 } },   /* Link: no toque a bolinha preta se fecha indo para o centro, junto com as partículas */
-    { label: L.camera, dur: FTE ? 1600 : IPE ? 2200 : lgBase(app.opts.lgv) === 'o9' ? 1700 : 800, s: { island: 'exp', cam: 1, press: 0, mode: 'cam', ...(FTE ? { ft: 1 } : {}), ...(IPE ? { ip: 1 } : {}) } }
+    ...(NT ? [] : app.full ? [{ label: L.card, dur: 0, s: { fz: 'page', island: 'pill', open: 1 } }] : app.opts.th === 'dark' ? [{ label: L.card, dur: 0, s: { island: 'pill', open: 1 } }] : [{ label: L.card, dur: 130, s: { island: 'pill', open: 0 } }, { dur: 0, s: { open: 1 } }]),
+    ...(NT ? [] : [{ dur: app.full && lgBase(app.opts.lgv) === 'o9' ? 380 : 260, s: { press: 1 } }]),   /* Link: no toque a bolinha preta se fecha indo para o centro, junto com as partículas */
+    { label: L.camera, dur: FTE ? 1600 : IPE ? 2200 : lgBase(app.opts.lgv) === 'o9' ? 1700 : 800, s: { island: 'exp', cam: 1, press: 0, mode: 'cam', ...(NT ? { fz: 'page', open: 1 } : {}), ...(FTE ? { ft: 1 } : {}), ...(IPE ? { ip: 1 } : {}) } }
   ] : [
     { label: L.home, dur: 0, s: { screen: 'home', dim: 0, island: 'off', ball: 0, txt: 0, mode: 'verify', cam: 0, err: 0, press: 0 } },
     { dur: 650, s: { dim: 1 } },
@@ -2201,7 +2202,7 @@ function renderPanel() {
     <h2 class="ptitle">Human Token 1:N</h2>
     <nav class="menu" aria-label="${u.menuLabel}">${menu}</nav>
     ${app.sel === '1' || app.sel === '2' ? `<div class="sec"><h3>${u.fbTitle}</h3>${seg('fb', u.variation, [['off', u.fbOff], ['on', u.fbOn]], app.sel === '2' ? 'on' : 'off', '', true)}</div>` : ''}
-    ${app.sel === '4' || app.sel === '5' ? `<div class="sec"><h3>${u.termsTitle}</h3>${seg('terms', u.variation, [['on', u.termsOn], ['off', u.termsOff]], app.sel === '5' ? 'off' : 'on', '', true)}</div>` : ''}
+    ${app.sel === '4' || app.sel === '5' || app.sel === '7' ? `<div class="sec"><h3>${u.termsTitle}</h3>${seg('terms', u.variation, [['on', u.termsOn], ['off', u.termsOff]], app.sel === '7' ? app.opts.fzTerms : app.sel === '5' ? 'off' : 'on', '', true)}</div>` : ''}
     ${app.j === '3' ? `<div class="sec"><h3>${u.themeTitle}</h3>${seg('hth', u.variation, [['light', u.themeLight], ['dark', u.themeDark]], app.opts.hth, '', true)}${logoSeg}</div>` : ''}
     ${app.j === '1' || app.j === '2' ? `<div class="sec"><h3>${u.themeTitle}</h3>${seg('qth', u.variation, [['light', u.themeLight], ['dark', u.themeDark]], app.opts.qth, '', true)}${logoSeg}</div>` : ''}
     ${opts ? `<div class="sec"><h3>Fluxo</h3>${opts}</div>` : ''}`;   /* sem título "Logo": as variantes (Unico default / White Label) ficam logo abaixo do Light/Dark */
@@ -2214,7 +2215,8 @@ function renderPanel() {
   if (pl) { const run = (e) => { e.stopPropagation(); e.preventDefault(); go(1, true); }; pl.addEventListener('click', run); pl.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') run(e); }); }
   panel.querySelectorAll('[data-opt]').forEach(b => b.addEventListener('click', () => {
     const k = b.dataset.opt, v = b.dataset.val;
-    if (k === 'terms') {   /* com termos = Liveness (botão + aviso); sem termos = o card que já abre direto (antigo Lite). O tema acompanha a troca */
+    if (k === 'terms' && app.sel === '7') { app.opts.fzTerms = v; }   /* Fullscreen: com/sem termos continua na própria experiência */
+    else if (k === 'terms') {   /* com termos = Liveness (botão + aviso); sem termos = o card que já abre direto (antigo Lite). O tema acompanha a troca */
       const lite = v === 'off', th = lite ? app.opts.hth : app.opts.qth;
       app.sel = lite ? '5' : '4'; app.j = lite ? '2' : '3'; app.lite = lite; app.opts.th = lite ? 'light' : 'dark';
       if (lite) { app.opts.qth = th; app.opts.lgv = 'o1'; } else { app.opts.hth = th; }   /* o logo (Unico default / White Label) acompanha a troca */
