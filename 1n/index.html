@@ -158,7 +158,7 @@ button { font: inherit; color: inherit; }
 .phone[data-j="1"][data-island="exp"] .island { left: 22px; width: 331px; }
 /* Quiet Liveness — tema Dark (base: Human Token dark): ilha #1c1c1e com aro fino claro, bola e partículas claras, texto cinza claro */
 .phone:is([data-j="1"], [data-j="2"])[data-qth="dark"] { --cc: #f2f2f7; --rg: #8e8e93; }
-.phone:is([data-j="1"], [data-j="2"])[data-qth="dark"][data-logo="com"], .phone:is([data-j="1"], [data-j="2"])[data-qth="dark"][data-logo="esq"] { --cc: #820ad1; --rg: #820ad1; }
+.phone:is([data-j="1"], [data-j="2"])[data-qth="dark"][data-logo="com"], .phone:is([data-j="1"], [data-j="2"])[data-qth="dark"][data-logo="esq"] { --cc: #0b9a5b; --rg: #0b9a5b; }
 .phone:is([data-j="1"], [data-j="2"])[data-qth="dark"] .island { background: #1c1c1e; box-shadow: inset 0 0 0 1.5px rgba(255, 255, 255, .15), 0 8px 24px rgba(0, 0, 0, .5); }
 .phone[data-j="2"][data-qth="dark"][data-err="1"] .island { box-shadow: inset 0 0 0 1px rgba(229, 72, 77, .52), 0 0 0 1px rgba(229, 72, 77, .52), 0 8px 24px rgba(0, 0, 0, .5); }   /* fallback: o aro vermelho do alerta continua no Dark */
 .phone[data-j="2"][data-qth="dark"] .ring2 { box-shadow: inset 0 0 0 3px #1c1c1e; }   /* fallback: o aro interno do oval acompanha o fundo escuro do card */
@@ -242,14 +242,14 @@ button { font: inherit; color: inherit; }
 .phone[data-j="1"] .okc { top: 5px; }   /* Quiet Liveness: o ícone de sucesso fica 0,5 px acima do centro exato (o fallback continua 1 px acima) */
 /* Human Token · tema Light: mesma geometria e mesmo comportamento do dark (card, oval de partículas, sucesso, degradê), só que com o card branco e as cores invertidas */
 .phone[data-j="3"][data-theme="dark"][data-tone="light"] { --cc: #222; --fi: #fff; --pc: #2d2d2d; --rf: #9f9f9f; }   /* bola escura no meio com o ícone branco, como no Light do Quiet Liveness */
-.phone[data-j="3"][data-theme="dark"][data-tone="light"][data-logo="com"] { --cc: #820ad1; --fi: #fff; }
+.phone[data-j="3"][data-theme="dark"][data-tone="light"][data-logo="com"] { --cc: #0b9a5b; --fi: #fff; }
 .phone[data-j="3"][data-theme="dark"][data-tone="light"] .island, .phone[data-j="3"][data-theme="dark"][data-tone="light"][data-island="exp"] .island { background: #f1f1f1; box-shadow: inset 0 0 0 2px #fff, 0 8px 24px rgba(0, 0, 0, .2); }
 .phone[data-j="3"][data-theme="dark"][data-tone="light"] .hx { background: #e3e3e3; }
 .phone[data-j="3"][data-theme="dark"][data-tone="light"] .hx svg { stroke: #111; }
 .phone[data-j="3"][data-theme="dark"][data-tone="light"] .hbtn { border-color: rgba(0, 0, 0, .4); background: rgba(0, 0, 0, .02); color: rgba(0, 0, 0, .8); }
 .phone[data-j="3"][data-theme="dark"][data-tone="light"] .hbtn:hover { border-color: rgba(0, 0, 0, .65); background-color: rgba(0, 0, 0, .045); color: #000; box-shadow: 0 0 18px rgba(255, 214, 170, .22), 0 0 48px rgba(160, 186, 255, .13); }
 .phone[data-j="3"][data-theme="dark"][data-tone="light"][data-press="1"] .hbtn { background-color: rgba(0, 0, 0, .09); color: #000; }
-.phone[data-j="3"][data-theme="dark"][data-tone="light"][data-logo="com"] .hbtn { background-color: #820ad1; color: #fff; border-color: rgba(255, 255, 255, .3); }
+.phone[data-j="3"][data-theme="dark"][data-tone="light"][data-logo="com"] .hbtn { background-color: #0b9a5b; color: #fff; border-color: rgba(255, 255, 255, .3); }
 .phone[data-j="3"][data-theme="dark"][data-tone="light"] .hnote { color: #8a8a8a; }
 .phone[data-j="3"][data-theme="dark"][data-tone="light"] .foot .ul g { fill: #9d9d9d; }
 .phone[data-j="3"][data-theme="dark"][data-tone="light"] .ring2 { box-shadow: inset 0 0 0 3px #f1f1f1; }
@@ -369,7 +369,7 @@ button { font: inherit; color: inherit; }
 .okc { position: absolute; left: 5.5px; top: 5.5px; width: 46px; height: 46px; opacity: 0; pointer-events: none; }
 .okc svg { position: absolute; inset: 0; width: 46px; height: 46px; overflow: visible; }
 .phone[data-mode="ok"]:not([data-ball="0"]) .okc { opacity: 1; }
-.phone[data-logo="com"], .phone[data-logo="esq"] { --cc: #820ad1; --rg: #820ad1; }
+.phone[data-logo="com"], .phone[data-logo="esq"] { --cc: #0b9a5b; --rg: #0b9a5b; }
 .cr { fill: var(--cc, #222); }
 .dotg circle:last-child { fill: var(--cc, #222); }
 /* Quiet Liveness com "Particles": no lugar das duas fileiras de bolinhas, uma nuvem de partículas pequenas flutua para fora da bola */
@@ -378,7 +378,7 @@ button { font: inherit; color: inherit; }
 .phone[data-j="1"][data-fx="on"] .okc, .phone[data-j="2"][data-fx="on"] .okc { display: none; }   /* com Particles, o ícone de sucesso é feito das próprias partículas */
 .phone[data-j="1"][data-fx="on"] .ringsg, .phone[data-j="2"][data-fx="on"] .ringsg { display: none; }
 .ringsg { fill: var(--rg, #888888); }
-.plogo { position: absolute; right: 16px; top: 50%; width: 26px; height: 14.4px; margin-top: -7.2px; opacity: 0; transition: opacity .3s; pointer-events: none; }
+.plogo { position: absolute; right: 16px; top: 50%; width: 22px; height: 22px; margin-top: -11px; opacity: 0; transition: opacity .3s; pointer-events: none; }
 .phone[data-logo="com"][data-txt="1"] .plogo { opacity: 1; }
 .phone[data-logo="com"][data-island="exp"] .plogo { opacity: 0; transition-duration: .2s; }
 .msg { position: absolute; inset: 0; display: grid; place-items: center; font-size: 14px; color: #6b6b6b; transition: opacity .3s; pointer-events: none; }
@@ -410,14 +410,14 @@ button { font: inherit; color: inherit; }
 .foot .ul { display: block; line-height: 0; }
 .foot .cl { display: none; }
 /* Quiet Liveness · White Label: o logo do Nubank um pouco menor (pílula e rodapé do card), 26 → 22 px */
-.phone:is([data-j="1"], [data-j="2"])[data-logo="com"] .plogo { width: 22px; height: 12.2px; margin-top: -6.1px; }
-.phone[data-j="2"][data-logo="com"] .foot .cl { width: 22px; height: 12.2px; }
+.phone:is([data-j="1"], [data-j="2"])[data-logo="com"] .plogo { width: 22px; height: 22px; margin-top: -11px; }
+.phone[data-j="2"][data-logo="com"] .foot .cl { width: 25px; height: 25px; transform: translateY(-3.5px); }
+.phone[data-j="3"][data-full="0"][data-logo="com"] .foot .cl { transform: translateY(2px); }
 /* Dark: o logo do Nubank (pílula e rodapé) fica branco */
-.phone:is([data-j="1"], [data-j="2"])[data-qth="dark"] :is(.plogo, .foot .cl), .phone[data-j="3"][data-theme="dark"] :is(.plogo, .foot .cl) { fill: #fff; }
 .phone[data-logo="com"] .foot .ul, .phone[data-logo="esq"] .foot .ul { display: none; }
 .phone[data-logo="com"] .foot .cl, .phone[data-logo="esq"] .foot .cl { display: block; }
 .phone[data-logo="esq"] .foot { flex-direction: row-reverse; }
-.phone[data-logo="com"] .foot .cl { width: 26px; height: 14.4px; }
+.phone[data-logo="com"] .foot .cl { width: 26px; height: 26px; margin-right: -6px; }
 .phone[data-logo="esq"] .foot .cl { width: 23px; height: 12.7px; }
 .foot .sl { display: flex; align-items: center; gap: 8px; font-size: 12px; line-height: 20px; color: rgba(0, 0, 0, .6); }
 
@@ -478,8 +478,8 @@ button { font: inherit; color: inherit; }
 .hx { position: absolute; left: 283px; top: 16px; width: 32px; height: 32px; padding: 0; border: 0; border-radius: 50%; background: #e3e3e3; display: grid; place-items: center; cursor: pointer; }
 .hbtn { position: absolute; left: 21px; top: 203px; width: 289px; height: 50px; border: 0; border-radius: 12px; background: #000; color: #fff; font: 500 16px/1 "Inter", system-ui, sans-serif; letter-spacing: -.005em; cursor: pointer; transition: transform .12s, background .12s; }
 .phone[data-press="1"] .hbtn { transform: scale(.97); background: #2a2a2a; }
-.phone[data-logo="com"] .hbtn { background: var(--cc, #820ad1); }
-.phone[data-logo="com"][data-press="1"] .hbtn { background: #6a08ab; }
+.phone[data-logo="com"] .hbtn { background: var(--cc, #0b9a5b); }
+.phone[data-logo="com"][data-press="1"] .hbtn { background: #087a48; }
 .phone[data-j="3"][data-mode="intro"][data-island="pill"] .hin button, .phone[data-j="3"][data-mode="intro"][data-island="pill"] .hin a { pointer-events: auto; }
 .hlink { color: inherit; text-decoration: underline; text-underline-offset: 2px; cursor: pointer; }
 .phone[data-j="3"][data-mode="ok"] .owrap { transform: none; transition: opacity .3s; }
@@ -509,7 +509,7 @@ button { font: inherit; color: inherit; }
 
 /* Proposta 2 · versão dark da Experiência 3 */
 .phone[data-j="3"][data-theme="dark"] { --cc: #1c1c1e; --fi: #fff; --pc: #e4e4e4; --rf: #8a8a8a; }
-.phone[data-j="3"][data-theme="dark"][data-logo="com"] { --cc: #820ad1; --fi: #fff; }
+.phone[data-j="3"][data-theme="dark"][data-logo="com"] { --cc: #0b9a5b; --fi: #fff; }
 .phone[data-j="3"][data-theme="dark"] .island { background: #1c1c1e; box-shadow: inset 0 0 0 1.5px rgba(255, 255, 255, .15), 0 8px 24px rgba(0, 0, 0, .5); }
 .phone[data-j="3"][data-theme="dark"][data-island="exp"] .island { background: #1c1c1e; }
 .phone[data-j="3"][data-theme="dark"] .island { scale: .86; transform-origin: 50% 0; }
@@ -557,9 +557,9 @@ button { font: inherit; color: inherit; }
 .phone[data-j="3"][data-theme="dark"][data-mode="intro"][data-island="pill"][data-open="1"] .hbtn { animation: discoverGlow 2s ease-in-out var(--id, .75s) 1 backwards; }
 .phone[data-j="3"][data-theme="dark"][data-mode="intro"][data-island="pill"][data-open="1"] .hbtn::before, .phone[data-j="3"][data-theme="dark"][data-mode="intro"][data-island="pill"][data-open="1"] .hbtn::after { animation: discoverSweep 2s ease-in-out var(--id, .75s) 1 backwards; }
 .phone[data-j="3"][data-theme="dark"][data-press="1"] .hbtn { background-color: rgba(255, 255, 255, .175); color: #fff; }
-.phone[data-j="3"][data-theme="dark"][data-logo="com"] .hbtn { background-color: #820ad1; color: #fff; }
-.phone[data-j="3"][data-theme="dark"][data-logo="com"] .hbtn:hover { background-color: #8f1ae0; }
-.phone[data-j="3"][data-theme="dark"][data-logo="com"][data-press="1"] .hbtn { background-color: #6a08ab; }
+.phone[data-j="3"][data-theme="dark"][data-logo="com"] .hbtn { background-color: #0b9a5b; color: #fff; }
+.phone[data-j="3"][data-theme="dark"][data-logo="com"] .hbtn:hover { background-color: #12b06a; }
+.phone[data-j="3"][data-theme="dark"][data-logo="com"][data-press="1"] .hbtn { background-color: #087a48; }
 .phone[data-j="3"][data-theme="dark"] .hnote { color: #8e8e93; }
 .phone[data-j="3"][data-theme="dark"] .foot .ul g { fill: #7a7a7a; }
 .phone[data-j="3"][data-theme="dark"] .ring2 { box-shadow: inset 0 0 0 3px #1c1c1e; }
@@ -1036,7 +1036,7 @@ function phoneHTML(t, hum) {
     <div class="okc"><svg viewBox="0 0 46 46" shape-rendering="geometricPrecision"><circle class="h" cx="23" cy="23" r="0" fill="#27c785" opacity="0"/><circle class="g" cx="23" cy="23" r="0" fill="#27c785"/><path class="ck" d="M16.5 23.5l4.2 4.2L29.5 19" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="20" stroke-dashoffset="20"/></svg></div>
     ${hum ? '' : '<div class="lok"><svg viewBox="0 0 46 46" shape-rendering="geometricPrecision"><circle class="h" cx="23" cy="23" r="0" fill="#27c785" opacity="0"/><circle class="g" cx="23" cy="23" r="0" fill="#27c785"/><path class="ck" d="M16.5 23.5l4.2 4.2L29.5 19" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="20" stroke-dashoffset="20"/></svg></div>'}
     <div class="msg"><span data-m="verify">${t.verify}</span><span data-m="look">${t.look}</span><span data-m="ok">${t.ok}</span></div>
-    <svg class="plogo" viewBox="0 0 1280 707" fill="#820ad1" aria-hidden="true"><path fill-rule="evenodd" d="M612.0 689.2 L447.0 689.4 L444.0 688.8 L443.4 401.0 L442.4 292.0 L439.2 255.0 L434.3 229.0 L429.4 211.0 L424.2 196.0 L416.4 178.0 L407.2 161.0 L394.2 142.0 L384.1 130.0 L374.0 119.7 L360.0 107.8 L344.0 96.8 L333.0 90.6 L316.0 82.7 L302.0 77.7 L288.0 73.7 L267.0 69.7 L250.0 67.8 L231.8 67.0 L231.6 66.0 L238.4 59.0 L255.0 44.6 L272.0 32.6 L291.0 21.8 L312.0 12.7 L331.0 6.7 L354.0 2.0 L374.0 -0.2 L400.0 -0.3 L421.0 1.7 L442.0 5.8 L459.0 10.8 L481.0 19.7 L499.0 29.6 L514.0 39.8 L530.7 54.0 L545.2 69.0 L557.1 84.0 L568.3 101.0 L579.1 121.0 L592.2 153.0 L601.2 185.0 L607.3 220.0 L610.4 255.0 L612.2 301.0 L612.6 349.0 L612.6 686.0ZM908.0 705.0 L891.0 705.7 L875.0 705.2 L857.0 703.3 L836.0 699.1 L817.0 693.4 L804.0 688.2 L788.0 680.3 L772.0 670.4 L756.0 658.2 L746.0 649.0 L733.7 636.0 L721.8 621.0 L711.8 606.0 L703.8 592.0 L694.8 573.0 L686.7 552.0 L677.8 520.0 L672.7 493.0 L669.7 466.0 L667.6 429.0 L666.4 356.0 L666.4 19.0 L667.0 16.1 L833.0 15.6 L834.7 16.0 L835.2 17.0 L835.5 335.0 L836.6 414.0 L838.6 441.0 L841.7 462.0 L846.9 485.0 L850.8 498.0 L856.7 514.0 L863.5 529.0 L871.7 544.0 L881.7 559.0 L890.3 570.0 L903.5 584.0 L914.0 593.4 L927.0 603.2 L940.0 611.3 L953.0 618.0 L965.0 623.2 L983.0 629.3 L1011.0 635.4 L1026.0 637.2 L1046.0 638.1 L1047.5 639.0 L1033.0 653.1 L1015.0 667.3 L998.0 678.1 L982.0 686.3 L968.0 692.2 L949.0 698.3 L925.0 703.3ZM1071.0 638.1 L1049.1 638.0 L1062.3 622.0 L1074.3 605.0 L1084.4 587.0 L1092.3 569.0 L1099.2 548.0 L1104.2 526.0 L1107.4 505.0 L1109.2 485.0 L1110.1 441.0 L1109.8 17.0 L1111.0 15.9 L1113.0 15.8 L1278.0 16.0 L1278.8 18.0 L1279.3 403.0 L1278.1 424.0 L1275.3 449.0 L1271.3 470.0 L1266.3 488.0 L1260.4 504.0 L1254.4 517.0 L1247.2 530.0 L1238.0 544.0 L1228.1 557.0 L1218.4 568.0 L1206.0 580.2 L1193.0 591.2 L1179.0 601.3 L1166.0 609.3 L1151.0 617.2 L1137.0 623.2 L1123.0 628.2 L1105.0 633.1 L1088.0 636.3ZM168.0 689.4 L0.6 689.0 L0.2 386.0 L-0.5 321.0 L-0.2 297.0 L1.7 272.0 L4.8 249.0 L8.7 231.0 L13.7 214.0 L21.8 194.0 L32.0 175.0 L44.7 156.0 L58.0 140.0 L71.0 126.8 L89.0 111.7 L105.0 100.7 L121.0 91.5 L140.0 82.7 L163.0 74.9 L185.0 69.8 L202.0 67.6 L228.0 66.8 L229.5 67.0 L229.5 68.0 L216.8 83.0 L201.8 105.0 L194.7 118.0 L186.8 136.0 L180.8 154.0 L176.7 170.0 L172.8 191.0 L170.8 208.0 L169.3 231.0 L169.0 255.0 L169.3 687.0 L169.0 688.9Z"/></svg>
+    <svg class="plogo" viewBox="0 0 28 28" aria-hidden="true"><g transform="translate(14 14) scale(1.7) translate(-13.8 -15.2)"><defs><mask id="gbLeaf2" maskUnits="userSpaceOnUse" x="0" y="0" width="28" height="28"><rect width="28" height="28" fill="#fff"/><path d="M8.2 21c1.6-3.8 3.6-6.2 6.6-8.3" fill="none" stroke="#000" stroke-width="1.5" stroke-linecap="round"/></mask></defs><path mask="url(#gbLeaf2)" d="M8 19.5c0-5.6 3.9-9.6 11.5-10-.2 7.2-3.5 10.6-8.4 10.8-.9 0-1.8-.1-2.5-.3" fill="#0b9a5b"/></g></svg>
     ${hum ? `<div class="bglow"></div><div class="hin">
       <svg class="hsv" viewBox="0 0 331 200" shape-rendering="geometricPrecision"><defs><mask id="lg1m2" maskUnits="userSpaceOnUse" x="-60" y="-60" width="450" height="700"><rect x="-60" y="-60" width="450" height="700" fill="#fff"/><rect class="lg1gap" x="120.5" y="440" width="90" height="45" fill="#000"/><path class="lg1gap9" fill="#000"/></mask></defs><g class="hcloud"></g><g class="hrings" fill="#9f9f9f"></g><circle class="hcore" cx="165.5" cy="103" r="33.5"/><g class="hface" fill="#fff" transform="translate(165.5 103) scale(1.4) translate(-201.87 -250.25)"></g><g class="hnu" fill="#fff" transform="translate(165.5 103) scale(.028) translate(-640 -353.5)"></g></svg>
       <button class="hx" type="button" data-role="hclose" aria-label="${t.close}"><svg width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="#111" stroke-width="1.7" stroke-linecap="round"><path d="M2 2l10 10M12 2L2 12"/></svg></button>
@@ -1051,7 +1051,7 @@ function phoneHTML(t, hum) {
       <div class="fi">${I.faceicon}</div>
       <div class="bub" data-b="3">${t.closer}</div>
       <div class="bub" data-b="4">${t.great}</div>
-      <div class="foot"><span class="sl">${hum ? I.lockh : I.lockv}<span>${t.safe}</span></span><span class="ul">${I.logo}</span><svg class="cl" viewBox="0 0 1280 707" width="29" height="16" fill="#820ad1" aria-hidden="true"><path fill-rule="evenodd" d="M612.0 689.2 L447.0 689.4 L444.0 688.8 L443.4 401.0 L442.4 292.0 L439.2 255.0 L434.3 229.0 L429.4 211.0 L424.2 196.0 L416.4 178.0 L407.2 161.0 L394.2 142.0 L384.1 130.0 L374.0 119.7 L360.0 107.8 L344.0 96.8 L333.0 90.6 L316.0 82.7 L302.0 77.7 L288.0 73.7 L267.0 69.7 L250.0 67.8 L231.8 67.0 L231.6 66.0 L238.4 59.0 L255.0 44.6 L272.0 32.6 L291.0 21.8 L312.0 12.7 L331.0 6.7 L354.0 2.0 L374.0 -0.2 L400.0 -0.3 L421.0 1.7 L442.0 5.8 L459.0 10.8 L481.0 19.7 L499.0 29.6 L514.0 39.8 L530.7 54.0 L545.2 69.0 L557.1 84.0 L568.3 101.0 L579.1 121.0 L592.2 153.0 L601.2 185.0 L607.3 220.0 L610.4 255.0 L612.2 301.0 L612.6 349.0 L612.6 686.0ZM908.0 705.0 L891.0 705.7 L875.0 705.2 L857.0 703.3 L836.0 699.1 L817.0 693.4 L804.0 688.2 L788.0 680.3 L772.0 670.4 L756.0 658.2 L746.0 649.0 L733.7 636.0 L721.8 621.0 L711.8 606.0 L703.8 592.0 L694.8 573.0 L686.7 552.0 L677.8 520.0 L672.7 493.0 L669.7 466.0 L667.6 429.0 L666.4 356.0 L666.4 19.0 L667.0 16.1 L833.0 15.6 L834.7 16.0 L835.2 17.0 L835.5 335.0 L836.6 414.0 L838.6 441.0 L841.7 462.0 L846.9 485.0 L850.8 498.0 L856.7 514.0 L863.5 529.0 L871.7 544.0 L881.7 559.0 L890.3 570.0 L903.5 584.0 L914.0 593.4 L927.0 603.2 L940.0 611.3 L953.0 618.0 L965.0 623.2 L983.0 629.3 L1011.0 635.4 L1026.0 637.2 L1046.0 638.1 L1047.5 639.0 L1033.0 653.1 L1015.0 667.3 L998.0 678.1 L982.0 686.3 L968.0 692.2 L949.0 698.3 L925.0 703.3ZM1071.0 638.1 L1049.1 638.0 L1062.3 622.0 L1074.3 605.0 L1084.4 587.0 L1092.3 569.0 L1099.2 548.0 L1104.2 526.0 L1107.4 505.0 L1109.2 485.0 L1110.1 441.0 L1109.8 17.0 L1111.0 15.9 L1113.0 15.8 L1278.0 16.0 L1278.8 18.0 L1279.3 403.0 L1278.1 424.0 L1275.3 449.0 L1271.3 470.0 L1266.3 488.0 L1260.4 504.0 L1254.4 517.0 L1247.2 530.0 L1238.0 544.0 L1228.1 557.0 L1218.4 568.0 L1206.0 580.2 L1193.0 591.2 L1179.0 601.3 L1166.0 609.3 L1151.0 617.2 L1137.0 623.2 L1123.0 628.2 L1105.0 633.1 L1088.0 636.3ZM168.0 689.4 L0.6 689.0 L0.2 386.0 L-0.5 321.0 L-0.2 297.0 L1.7 272.0 L4.8 249.0 L8.7 231.0 L13.7 214.0 L21.8 194.0 L32.0 175.0 L44.7 156.0 L58.0 140.0 L71.0 126.8 L89.0 111.7 L105.0 100.7 L121.0 91.5 L140.0 82.7 L163.0 74.9 L185.0 69.8 L202.0 67.6 L228.0 66.8 L229.5 67.0 L229.5 68.0 L216.8 83.0 L201.8 105.0 L194.7 118.0 L186.8 136.0 L180.8 154.0 L176.7 170.0 L172.8 191.0 L170.8 208.0 L169.3 231.0 L169.0 255.0 L169.3 687.0 L169.0 688.9Z"/></svg></div>
+      <div class="foot"><span class="sl">${hum ? I.lockh : I.lockv}<span>${t.safe}</span></span><span class="ul">${I.logo}</span><svg class="cl" viewBox="0 0 28 28" aria-hidden="true"><g transform="translate(14 14) scale(1.7) translate(-13.8 -15.2)"><defs><mask id="gbLeaf3" maskUnits="userSpaceOnUse" x="0" y="0" width="28" height="28"><rect width="28" height="28" fill="#fff"/><path d="M8.2 21c1.6-3.8 3.6-6.2 6.6-8.3" fill="none" stroke="#000" stroke-width="1.5" stroke-linecap="round"/></mask></defs><path mask="url(#gbLeaf3)" d="M8 19.5c0-5.6 3.9-9.6 11.5-10-.2 7.2-3.5 10.6-8.4 10.8-.9 0-1.8-.1-2.5-.3" fill="#0b9a5b"/></g></svg></div>
     </div>
     ${hum ? '' : '<svg class="fov" viewBox="0 0 331 510" aria-hidden="true"><defs><mask id="lg1m1" maskUnits="userSpaceOnUse" x="-60" y="-60" width="450" height="700"><rect x="-60" y="-60" width="450" height="700" fill="#fff"/><rect class="lg1gap" x="120.5" y="440" width="90" height="45" fill="#000"/><path class="lg1gap9" fill="#000"/></mask></defs><g class="fovg" opacity="0"><ellipse class="fovl" cx="165.5" cy="251" rx="136" ry="212" fill="none" stroke-width="4.4" opacity="0"/></g></svg>'}
     <div class="lgo lg1">${lgSvg(1)}</div><div class="lgo lg2">${lgSvg(2)}</div><div class="lgo lg3">${lgSvg(3)}</div><div class="lgo lg4">${lgSvg(4)}</div><div class="lgo lg5">${lgSvg(5)}</div><div class="lgo lg6">${lgSvg(6)}</div><div class="lgo lg7">${lgSvg(7)}</div><div class="lgo lg8">${lgSvg(8)}</div><div class="lgo lg9">${lgSvg(9)}</div>
@@ -2186,6 +2186,7 @@ function seg(name, label, values, current, help, vertical) {
 function renderPanel() {
   const J = JOURNEYS[app.sel];
   const u = U[app.lang], jt = u.j[app.sel];
+  const logoSeg = seg('logo', u.variation, [['nof', u.uniDef], ['com', u.wlLabel]], app.opts.logo, '', true);
   const opts = J.options.map(k => seg(k, OPTIONS[k].label, OPTIONS[k].values, app.opts[k], OPTIONS[k].help)).join('');
   const steps = app.labeled.map((si, n) => `<li><button type="button" data-step="${si}"><span class="n">${n + 1}</span><span>${app.steps[si].label}</span></button></li>`).join('');
   const cur = app.sel === '2' ? '1' : app.sel === '5' ? '4' : app.sel;   /* com fallback continua no item Quiet Liveness */
@@ -2195,8 +2196,8 @@ function renderPanel() {
     <nav class="menu" aria-label="${u.menuLabel}">${menu}</nav>
     ${app.sel === '1' || app.sel === '2' ? `<div class="sec"><h3>${u.fbTitle}</h3>${seg('fb', u.variation, [['off', u.fbOff], ['on', u.fbOn]], app.sel === '2' ? 'on' : 'off', '', true)}</div>` : ''}
     ${app.sel === '4' || app.sel === '5' ? `<div class="sec"><h3>${u.termsTitle}</h3>${seg('terms', u.variation, [['on', u.termsOn], ['off', u.termsOff]], app.sel === '5' ? 'off' : 'on', '', true)}</div>` : ''}
-    ${app.j === '3' ? `<div class="sec"><h3>${u.themeTitle}</h3>${seg('hth', u.variation, [['light', u.themeLight], ['dark', u.themeDark]], app.opts.hth, '', true)}</div>` : ''}
-    ${app.j === '1' || app.j === '2' ? `<div class="sec"><h3>${u.themeTitle}</h3>${seg('qth', u.variation, [['light', u.themeLight], ['dark', u.themeDark]], app.opts.qth, '', true)}</div>` : ''}
+    ${app.j === '3' ? `<div class="sec"><h3>${u.themeTitle}</h3>${seg('hth', u.variation, [['light', u.themeLight], ['dark', u.themeDark]], app.opts.hth, '', true)}${logoSeg}</div>` : ''}
+    ${app.j === '1' || app.j === '2' ? `<div class="sec"><h3>${u.themeTitle}</h3>${seg('qth', u.variation, [['light', u.themeLight], ['dark', u.themeDark]], app.opts.qth, '', true)}${logoSeg}</div>` : ''}
     ${opts ? `<div class="sec"><h3>Fluxo</h3>${opts}</div>` : ''}
     <div class="sec"><h3>${u.engineTitle}</h3>${seg('engine', u.variation, [['oz', 'OZ'], ['facetec', 'Facetec'], ['iproov', 'Iproov']], app.opts.engine, '', true)}</div>`;   /* sem título "Logo": as variantes (Unico default / White Label) ficam logo abaixo do Light/Dark */
   panel.querySelectorAll('.menu [data-j]').forEach(b => b.addEventListener('click', () => {
