@@ -792,6 +792,12 @@ button { font: inherit; color: inherit; }
 /* logo nítido: cor sólida + transparência no svg (sem somar alfa nas sobreposições) e um leve contorno para os traços finos do "Token" não sumirem em tamanho pequeno */
 .phone[data-full="1"][data-j="3"] .lg1 { width: 72px; margin-left: -36px; top: 465px; color: #8e8e8e !important; }
 .phone[data-full="1"][data-j="3"][data-lgt="dark"] .lg1 { color: #d0d0d0 !important; }
+.phone[data-logo="com"] .lg1 { left: 21px; margin-left: 0; }   /* com o logo do cliente aplicado, o logo do Human Token fica à esquerda do rodapé (o do cliente à direita), como o logo da Unico no 1:1 */
+.phone[data-logo="com"][data-j="3"][data-theme="dark"] .lg1, .phone[data-logo="com"][data-j="2"][data-qth="dark"] .lg1 { left: 27px; }
+.phone[data-logo="com"][data-full="1"][data-j="3"] .lg1 { left: 48px; margin-left: 0; }
+.phone[data-logo="com"][data-full="1"][data-j="3"]:is([data-cam="1"], [data-cam="2"], [data-cam="3"], [data-cam="4"]) .foot { left: 48px; right: 48px; }   /* o logo do cliente alinhado com a borda direita do oval */
+@keyframes fzNuIn { from { opacity: 0; } }
+.phone[data-full="1"][data-j="3"][data-logo="com"]:is([data-cam="1"], [data-cam="2"], [data-cam="3"], [data-cam="4"]) .foot .cl { animation: fzNuIn .3s .85s backwards; }
 .phone[data-full="1"][data-j="3"] .lg1 svg { opacity: .7; shape-rendering: geometricPrecision; }
 .phone[data-full="1"][data-j="3"] .lg1 svg path { stroke: currentColor; stroke-width: 3.2px; stroke-linejoin: round; paint-order: stroke fill; }
 .phone[data-full="1"][data-j="3"][data-lgt="dark"] .lg1 svg { opacity: .55; }
