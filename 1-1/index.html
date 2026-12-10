@@ -1388,7 +1388,7 @@ const U = {
 
 const JOURNEYS = {
   '1': {
-    hash: 'experiencia-1', tab: 'Quiet Liveness', name: 'Quiet Liveness',
+    hash: 'experiencia-1', hidden: true, tab: 'Quiet Liveness', name: 'Quiet Liveness',
     lead: 'A ilha aparece sobre a tela escurecida e mostra cada etapa da validação em uma linha de texto. Termina em “Cartão solicitado”.',
     options: []
   },
@@ -2210,8 +2210,7 @@ function renderPanel() {
     ${app.sel === '1' || app.sel === '2' ? `<div class="sec"><h3>${u.fbTitle}</h3>${seg('fb', u.variation, [['off', u.fbOff], ['on', u.fbOn]], app.sel === '2' ? 'on' : 'off', '', true)}</div>` : ''}
     ${app.j === '3' ? `<div class="sec"><h3>${u.themeTitle}</h3>${seg('hth', u.variation, [['light', u.themeLight], ['dark', u.themeDark]], app.opts.hth, '', true)}${logoSeg}</div>` : ''}
     ${app.j === '1' || app.j === '2' ? `<div class="sec"><h3>${u.themeTitle}</h3>${seg('qth', u.variation, [['light', u.themeLight], ['dark', u.themeDark]], app.opts.qth, '', true)}${logoSeg}</div>` : ''}
-    ${opts ? `<div class="sec"><h3>Fluxo</h3>${opts}</div>` : ''}
-    <div class="sec"><h3>${u.engineTitle}</h3>${seg('engine', u.variation, [['oz', 'OZ'], ['facetec', 'Facetec'], ['iproov', 'Iproov']], app.opts.engine, '', true)}</div>`;   /* sem título "Logo": as variantes (Unico default / White Label) ficam logo abaixo do Light/Dark */
+    ${opts ? `<div class="sec"><h3>Fluxo</h3>${opts}</div>` : ''}`;   /* sem título "Logo": as variantes (Unico default / White Label) ficam logo abaixo do Light/Dark */
   panel.querySelectorAll('.menu [data-j]').forEach(b => b.addEventListener('click', () => {
     const h = JOURNEYS[b.dataset.j].hash;
     if (b.dataset.j === '4' || b.dataset.j === '5' || b.dataset.j === '6' || b.dataset.j === '7') { if (b.dataset.j === '4' || b.dataset.j === '7') { app.opts.hth = 'light'; app.opts.hfx = 'on'; app.opts.lgv = 'o1'; } else { app.opts.qth = 'light'; app.opts.fx = 'on'; app.opts.logo = DEFAULT_LOGO; app.opts.lgv = 'o1'; } if (location.hash === '#' + h) { refresh(false); return; } }   /* clicar no Human Token sempre volta para Dark + UX with particles */
@@ -2249,7 +2248,7 @@ function fit() {
 }
 function fromHash() {
   const h = location.hash.replace('#', '');
-  const j = Object.keys(JOURNEYS).find(k => JOURNEYS[k].hash === h && (!JOURNEYS[k].hidden || k === '2')) || '1';   /* o fallback (2) não tem item no menu: é um toggle dentro do Quiet Liveness */
+  const j = Object.keys(JOURNEYS).find(k => JOURNEYS[k].hash === h && (!JOURNEYS[k].hidden)) || '4';   /* o fallback (2) não tem item no menu: é um toggle dentro do Quiet Liveness */
   if (j !== app.sel || !app.steps.length) {
     if (j !== app.sel && !((j === '1' || j === '2') && (app.sel === '1' || app.sel === '2')) && !((j === '4' || j === '5') && (app.sel === '4' || app.sel === '5'))) { app.opts.logo = DEFAULT_LOGO; if (j === '4' || j === '7') { app.opts.hth = 'light'; app.opts.hfx = 'on'; } if (j === '5' || j === '6') { app.opts.qth = 'light'; app.opts.fx = 'on'; app.opts.logo = DEFAULT_LOGO; app.opts.lgv = 'o1'; } }   /* A Liveness sempre abre no Light e com partículas; o Lite sempre abre no Light e sem partículas */
     if (j === '2' && app.sel !== '2') app.opts.lgv = 'o1';   /* o padrão dos logos é sempre a versão 2 (Logo 2) */
