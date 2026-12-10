@@ -728,6 +728,8 @@ button { font: inherit; color: inherit; }
    Animação de abertura/volta da aba reproduzida do protótipo Direct Access. */
 .phone[data-full="1"] { --fzbg: #f0f0f0; --fzfg: #3a3a3c; --fzbar: rgba(120, 120, 128, .16); }
 .phone[data-full="1"][data-tone="dark"] { --fzbg: #1c1c1e; --fzfg: #e5e5ea; --fzbar: rgba(255, 255, 255, .12); }
+.phone[data-full="1"][data-nt="1"]:not([data-tone="dark"]) { --fzbg: #fff; }   /* Fullscreen sem termos: a página carrega branca */
+.phone[data-full="1"][data-nt="1"][data-cam="0"]:not([data-mode="ok"]) :is(.hbtn, .hnote, .hsv) { opacity: 0 !important; }   /* sem a tela de consentimento: só o oval abrindo pelo meio */
 .fz-stage { position: absolute; inset: 0; z-index: 0; background: #d9d9de; display: none; }
 .fz-card { position: absolute; inset: 0; z-index: 15; background: var(--fzbg); display: none; overflow: hidden; color: var(--fzfg); }
 .fz-top { position: absolute; left: 0; right: 0; top: 50px; height: 46px; display: flex; align-items: center; justify-content: center; }
@@ -1439,11 +1441,11 @@ function buildSteps() {
   const hum = app.j === '3';
   const NT = app.full && o.fzTerms === 'off';   /* Fullscreen sem termos: a página carrega e o oval abre direto, sem a tela de consentimento nem o botão */
   const st = hum ? [
-    { label: L.home, dur: 0, s: { screen: 'home', dim: 0, island: 'off', ball: 0, txt: 0, mode: 'intro', cam: 0, err: 0, press: 0, open: 0, fz: 'home' } },
+    { label: L.home, dur: 0, s: { screen: 'home', dim: 0, island: 'off', ball: 0, txt: 0, mode: 'intro', cam: 0, err: 0, press: 0, open: 0, fz: 'home', nt: NT ? 1 : 0 } },
     ...(app.full ? [{ label: L.tabopen, dur: 1500, s: { fz: 'tabopen' } }, { label: L.fzload, dur: 1700, s: { fz: 'load' } }] : [{ dur: 650, s: { dim: 1 } }]),
-    ...(NT ? [] : app.full ? [{ label: L.card, dur: 0, s: { fz: 'page', island: 'pill', open: 1 } }] : app.opts.th === 'dark' ? [{ label: L.card, dur: 0, s: { island: 'pill', open: 1 } }] : [{ label: L.card, dur: 130, s: { island: 'pill', open: 0 } }, { dur: 0, s: { open: 1 } }]),
-    ...(NT ? [] : [{ dur: app.full && lgBase(app.opts.lgv) === 'o9' ? 380 : 260, s: { press: 1 } }]),   /* Link: no toque a bolinha preta se fecha indo para o centro, junto com as partículas */
-    { label: L.camera, dur: FTE ? 1600 : IPE ? 2200 : lgBase(app.opts.lgv) === 'o9' ? 1700 : 800, s: { island: 'exp', cam: 1, press: 0, mode: 'cam', ...(NT ? { fz: 'page', open: 1 } : {}), ...(FTE ? { ft: 1 } : {}), ...(IPE ? { ip: 1 } : {}) } }
+    ...(app.full ? [{ label: L.card, dur: NT ? 350 : 0, s: { fz: 'page', island: 'pill', open: 1 } }] : app.opts.th === 'dark' ? [{ label: L.card, dur: 0, s: { island: 'pill', open: 1 } }] : [{ label: L.card, dur: 130, s: { island: 'pill', open: 0 } }, { dur: 0, s: { open: 1 } }]),
+    { dur: app.full && lgBase(app.opts.lgv) === 'o9' ? 380 : 260, s: { press: 1 } },   /* Link: no toque a bolinha preta se fecha indo para o centro, junto com as partículas */
+    { label: L.camera, dur: FTE ? 1600 : IPE ? 2200 : lgBase(app.opts.lgv) === 'o9' ? 1700 : 800, s: { island: 'exp', cam: 1, press: 0, mode: 'cam', ...(FTE ? { ft: 1 } : {}), ...(IPE ? { ip: 1 } : {}) } }
   ] : [
     { label: L.home, dur: 0, s: { screen: 'home', dim: 0, island: 'off', ball: 0, txt: 0, mode: 'verify', cam: 0, err: 0, press: 0 } },
     { dur: 650, s: { dim: 1 } },
@@ -1501,7 +1503,7 @@ function paint() {
   phone.dataset.screen = s.screen;
   phone.dataset.dim = app.opts.dim === 'off' ? 0 : s.dim;
   phone.dataset.island = s.island; phone.dataset.ball = s.ball; phone.dataset.mode = s.mode;
-  phone.dataset.btn = app.sel === '6' ? '1' : '0'; phone.dataset.full = app.full ? '1' : '0'; phone.dataset.fz = s.fz || ''; phone.dataset.cam = s.cam; phone.dataset.ft = s.ft || 0; phone.dataset.ip = s.ip || 0; phone.dataset.eng = app.opts.engine; phone.dataset.err = s.err; phone.dataset.txt = s.txt; phone.dataset.logo = app.opts.logo; phone.dataset.lgv = lgBase(app.opts.lgv); phone.dataset.j = app.j; phone.dataset.open = s.open || 0; phone.dataset.fx = app.j === '3' ? app.opts.hfx : app.opts.fx;   /* Human Token: com partículas (padrão) ou com as fileiras de bolinhas */ phone.dataset.theme = app.j === '3' ? app.opts.th : 'light'; phone.dataset.qth = app.j === '1' || app.j === '2' ? app.opts.qth : 'light'; phone.dataset.tone = app.j === '3' ? app.opts.hth : 'dark'; phone.dataset.foot = (app.lite ? app.opts.logo !== 'com' : ((app.j === '3' || app.j === '2') && app.opts.logo === 'nof')) ? 'off' : 'on';   /* Sem termos: Unico default = Logo 3 no oval (sem rodapé); White Label = logo do cliente no rodapé */ phone.dataset.press = s.press || 0; phone.dataset.lite = app.lite ? 1 : 0; phone.dataset.idle = app.idx === 0 ? 1 : 0;
+  phone.dataset.btn = app.sel === '6' ? '1' : '0'; phone.dataset.full = app.full ? '1' : '0'; phone.dataset.fz = s.fz || ''; phone.dataset.cam = s.cam; phone.dataset.ft = s.ft || 0; phone.dataset.nt = s.nt || 0; phone.dataset.ip = s.ip || 0; phone.dataset.eng = app.opts.engine; phone.dataset.err = s.err; phone.dataset.txt = s.txt; phone.dataset.logo = app.opts.logo; phone.dataset.lgv = lgBase(app.opts.lgv); phone.dataset.j = app.j; phone.dataset.open = s.open || 0; phone.dataset.fx = app.j === '3' ? app.opts.hfx : app.opts.fx;   /* Human Token: com partículas (padrão) ou com as fileiras de bolinhas */ phone.dataset.theme = app.j === '3' ? app.opts.th : 'light'; phone.dataset.qth = app.j === '1' || app.j === '2' ? app.opts.qth : 'light'; phone.dataset.tone = app.j === '3' ? app.opts.hth : 'dark'; phone.dataset.foot = (app.lite ? app.opts.logo !== 'com' : ((app.j === '3' || app.j === '2') && app.opts.logo === 'nof')) ? 'off' : 'on';   /* Sem termos: Unico default = Logo 3 no oval (sem rodapé); White Label = logo do cliente no rodapé */ phone.dataset.press = s.press || 0; phone.dataset.lite = app.lite ? 1 : 0; phone.dataset.idle = app.idx === 0 ? 1 : 0;
   l4Sync(+s.cam); lg1Gap(+s.cam);
   const island = phone.querySelector('.island');
   if (s.shake && island.animate) island.animate([{ translate: '0 0' }, { translate: '10px 0', offset: .2 }, { translate: '-10px 0', offset: .45 }, { translate: '6px 0', offset: .7 }, { translate: '0 0' }], { duration: 600, easing: 'ease' });
